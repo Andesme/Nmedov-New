@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N’MEDOV — sayt prototipi</title>
+<meta name="claude:search" content="An animated working version of the N’MEDOV holding website, built from its Figma design: a home page and a product page in Uzbek. Red and white food-brand layout with a hero photo, company list, product categories, partners, values, news and a red footer. A corporate website prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, appetising food-holding site, confident and friendly, in Uzbek.
+   IDEA: follows the Figma "Nmedov Site" home + product frames as closely as possible.
+   PICTURE: father-and-son hero photo, factory photo, product photography.
+   COLOUR and TYPE: brand red #e00f26 on white, yellow #fff063 accent; Raleway throughout.
+   LAYOUT: 1176px content column, full-width red bands with wavy edges, stacked on phones. */
+:root{color-scheme:light;--red:#e00f26;--red2:#c02526;--yel:#fff063;--ink:#20201f;--mut:#5c5c5c;--soft:#f5f5f2;--line:#d8d8d1;--w:1176px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Raleway,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--w),100% - 32px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 26px;border-radius:30px;font:600 17px Raleway,sans-serif;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #1f6feb;outline-offset:3px}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:var(--red2)}
+.b-yel{background:var(--yel);color:var(--ink)}
+.b-out{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.circ{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff}
+.circ svg{width:20px;height:20px}
+.eyebrow{text-align:center;font-size:clamp(16px,1.6vw,23px);letter-spacing:.2em;text-transform:uppercase;color:#363636;margin:0 0 28px}
+
+/* header */
+header{position:sticky;top:12px;z-index:20;margin-top:18px}
+.nav{display:flex;align-items:center;gap:24px;height:74px;padding:0 24px 0 46px;border-radius:48px;background:rgba(249,249,249,.82);backdrop-filter:blur(10px);width:min(1311px,100% - 24px);margin-inline:auto}
+.nav .logo img{height:44px;width:auto}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:600;font-size:17px}
+
+.nav .btn{min-height:44px;padding:0 24px}
+.lang{font-weight:600;background:none;border:0;font:600 17px Raleway;cursor:pointer;padding:10px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+@media(max-width:1180px){.nav ul{display:none}.nav ul.open{display:flex;flex-direction:column;position:absolute;top:84px;left:12px;right:12px;background:#fff;padding:20px 28px;border-radius:24px;box-shadow:0 10px 30px #0002}.burger{display:block;margin-left:auto}.nav ul.open+.btn{margin-left:0}.nav .btn{margin-left:auto}}
+@media(max-width:600px){.nav{padding:0 12px 0 20px;gap:8px}.nav .logo img{height:36px}.nav .btn{display:none}}
+
+/* hero */
+.hero{position:relative;margin-top:-92px;min-height:796px;display:flex;align-items:center}
+.hero .ph{position:absolute;right:0;top:0;width:min(919px,61vw);height:100%;object-fit:cover;object-position:left top}
+.hero .txt{position:relative;width:min(var(--w),100% - 32px);margin-inline:auto;padding-top:80px}
+.hero small{display:flex;align-items:center;gap:14px;font-size:16px}
+.hero small::before{content:"";width:65px;height:1px;background:var(--ink)}
+.hero h1{font-size:clamp(44px,5vw,72px);line-height:1.05;margin:18px 0 22px;max-width:540px;text-wrap:balance}
+.hero p{font-size:clamp(18px,1.6vw,22px);color:var(--mut);max-width:493px;margin:0 0 40px}
+.dots{display:flex;gap:8px;justify-content:center;margin:24px 0 0}
+.dots i{width:13px;height:2px;background:#bbb}.dots i:first-child{width:70px;background:var(--red)}
+@media(max-width:800px){.hero{flex-direction:column;min-height:0;margin-top:-92px}.hero .ph{position:relative;width:100%;height:auto;order:-1;padding-top:80px}.hero .txt{padding:20px 0 0}}
+
+/* history band */
+.hist{position:relative;margin-top:60px;padding-bottom:40px}
+.hist .bg{position:absolute;inset:60px 0 auto;height:702px;color:var(--red);z-index:-1;width:100%}
+.pill{display:inline-block;background:#f24a4a;color:#fff;font-weight:800;text-transform:uppercase;font-size:clamp(17px,1.6vw,23px);padding:12px 26px;border-radius:14px;transform:rotate(-1.5deg);box-shadow:0 6px 0 #0001}
+.hist .center{text-align:center;color:#fff;padding-top:110px}
+.hist .center p{max-width:690px;margin:26px auto 40px;font-size:18px}
+.hist .bld{width:min(970px,100%);margin:0 auto;border-radius:40px;box-shadow:0 24px 50px #0003}
+.hist .after{text-align:center;max-width:620px;margin:40px auto 0;font-size:18px}
+@media(max-width:700px){.hist .bg{height:900px}}
+
+/* companies */
+.comps{text-align:center;padding:50px 0 20px}
+.comps .pill{background:var(--red)}
+.clist{list-style:none;padding:0;margin:40px auto 0;width:min(949px,100%);text-align:left}
+.clist li a{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1.5px solid #ddd}
+.clist b{display:block;font-size:19px}.clist .txt span{color:#444;font-size:17px}
+.clist .circ{margin-left:auto;width:36px;height:36px}
+
+.float{width:100%;max-width:1512px;margin:30px auto 0}
+
+/* product categories */
+.cats{padding:60px 0 40px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{position:relative;border-radius:47px;overflow:hidden;display:block;background:var(--soft)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card .lab{position:absolute;left:38px;bottom:38px;background:var(--red);color:#fff;text-transform:uppercase;font-weight:700;font-size:15px;padding:20px 24px;border-radius:60px}
+.card .circ{position:absolute;right:38px;bottom:38px;width:62px;height:62px}
+.card.wide{grid-column:1/-1;aspect-ratio:1177/505}
+.card.sq{aspect-ratio:574/569}
+@media(max-width:700px){.cgrid{grid-template-columns:1fr}.card .lab{left:20px;bottom:20px;padding:14px 18px;font-size:13px}.card .circ{right:20px;bottom:20px;width:48px;height:48px}.card.wide{aspect-ratio:4/3}}
+
+/* partners */
+.partners{padding:50px 0}
+.partners img{width:100%;border-radius:12px}
+
+/* values */
+.values{padding:50px 0}
+.vrow{display:grid;grid-template-columns:678fr 498fr;gap:24px;align-items:center}
+.vrow img{border-radius:42px;width:100%;aspect-ratio:678/436;object-fit:cover}
+.vtx{text-align:center}
+.vtx h3{color:var(--red);font-size:33px;font-weight:800;margin:0 0 12px}
+.vtx p{color:#525752;font-size:19px;margin:0 auto 34px;max-width:440px;min-height:3.2em}
+.vctl{display:flex;align-items:center;justify-content:center;gap:16px;font-size:19px;color:#525752}
+.vctl b{color:var(--red)}
+.vctl button{width:62px;height:62px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center}
+.vctl button svg{width:24px;height:24px}
+@media(max-width:800px){.vrow{grid-template-columns:1fr}}
+
+/* news */
+.news{padding:40px 0 60px;text-align:center}
+.ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:left}
+.ngrid a{background:var(--soft);border-radius:20px;padding:20px 22px 34px;min-height:150px;transition:background .2s}
+.ngrid a:hover{background:#ecece6}
+.ngrid .d{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.ngrid h4{font-size:19px;font-weight:600;margin:22px 0 0;line-height:1.25}
+.news .btn{margin-top:36px;min-height:44px;font-size:16px}
+@media(max-width:900px){.ngrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.ngrid{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--red);color:#fff;border-radius:40px;margin:20px 8px 8px;padding:84px max(5vw,20px) 50px}
+.fin{max-width:1187px;margin:0 auto}
+.ftop{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.ftop h2{font-size:clamp(34px,4vw,54px);font-weight:600;letter-spacing:-.02em;margin:0}
+.ftop .acts{display:grid;gap:18px}
+.ftop .acts .btn{min-width:265px;min-height:60px;justify-content:space-between;padding-right:6px}
+.ftop .acts .b-yel{justify-content:center;padding-right:26px}
+.ftop .b-w{background:#fff;color:#1e1e1e}
+.ftop .b-w .circ{width:48px;height:48px;background:var(--red2)}
+.fmid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:60px 0;border-bottom:1px solid var(--line)}
+.fmid h5{font-size:22px;font-weight:600;margin:10px 0 18px}
+.fmid ul{list-style:none;padding:0;margin:0;display:grid;gap:11px;color:var(--line);font-size:18px}
+.fmid ul a:hover{color:#fff}
+.fmid .tel{display:block;font-size:25px;font-weight:600;margin:22px 0 12px}
+.fmid address{font-style:normal;color:var(--line);font-size:17px}
+.fbot{display:flex;justify-content:space-between;color:var(--line);font-size:15px;padding:40px 0 60px}
+.brands{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 0;font-weight:600;font-size:21px;letter-spacing:-.04em}
+.brands a{padding:0 18px;border-left:1.5px solid #fff8;flex:1;text-align:center;white-space:nowrap}
+.brands a:first-child{border:0}
+@media(max-width:900px){.fmid{grid-template-columns:1fr 1fr}.brands a{flex:0 0 33%;border:0}}
+@media(max-width:480px){.fmid{grid-template-columns:1fr}.brands a{flex-basis:50%}footer{border-radius:28px}}
+
+/* product page */
+.crumb{font-size:14px;color:var(--mut);padding:28px 0}
+.crumb a:hover{color:var(--red)}.crumb b{color:var(--ink)}
+.pdp{display:grid;grid-template-columns:664fr 583fr;gap:64px;padding-bottom:60px}
+.gal{display:grid;grid-template-columns:84px 1fr;gap:20px}
+.thumbs{display:grid;gap:12px;align-content:start}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;background:#fff;width:84px;height:84px}
+.thumbs button[aria-current=true]{border-color:var(--red)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.main{border-radius:24px;overflow:hidden;aspect-ratio:1}
+.main img{width:100%;height:100%;object-fit:contain}
+.tag{display:inline-block;background:#f0f0ec;border-radius:20px;font-size:13px;padding:6px 14px}
+.pinfo h1{font-size:clamp(32px,3.2vw,44px);line-height:1.1;margin:18px 0 14px}
+.pinfo .sub{color:var(--mut);font-size:15px;padding-bottom:22px;border-bottom:1px solid #e5e5e0}
+.pinfo h6{font-size:15px;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{font:500 15px Raleway;background:#f0f0ec;border:1.5px solid transparent;border-radius:22px;padding:10px 20px;cursor:pointer;min-height:43px}
+.chips button[aria-pressed=true]{border-color:var(--red);background:#fff;color:var(--red)}
+.facts{display:flex;gap:12px;margin:22px 0}
+.facts div{background:#f5f5f2;border-radius:14px;padding:16px 18px;min-width:186px}
+.facts b{display:block;font-size:17px}.facts span{font-size:13px;color:var(--mut)}
+.pacts{display:flex;flex-wrap:wrap;gap:14px}
+.pacts .btn{min-height:56px}
+.desc{padding:20px 0 50px}
+.desc h2,.nut h2{font-size:30px;margin:0 0 14px}
+.desc p{color:var(--mut);font-size:18px;max-width:870px;margin:0}
+.nut{background:#f8f8f6;border-radius:40px;padding:48px;display:grid;grid-template-columns:639fr 520fr;gap:56px}
+.nut p{color:var(--mut);font-size:15px}
+.nut .al{color:var(--ink);font-weight:600}
+.nut .note{font-size:12px;color:#999}
+.nut table{background:#fff;border-radius:20px;width:100%;border-collapse:collapse;font-size:15px;padding:12px 28px;display:block}
+.nut table tbody{display:table;width:100%}
+.nut td{padding:13px 0;border-bottom:1px solid #e5e5e0}
+.nut td:last-child{text-align:right;white-space:nowrap}
+.nut tr:last-child td{border:0}
+.nut .in td:first-child{padding-left:10px;color:var(--mut);font-size:14px}
+.flv{position:relative;color:#fff;text-align:center;padding:150px 0 170px;margin-top:80px}
+.flv svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.flv small{color:var(--yel);letter-spacing:.2em;font-weight:700;font-size:13px}
+.flv h2{font-size:clamp(32px,3.5vw,46px);margin:10px 0 50px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+
+
+.other{text-align:center;padding:40px 0 70px}
+.other h2{font-size:clamp(32px,3.5vw,44px);margin:0 0 40px}
+.ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:left}
+.ogrid .card{border-radius:28px;aspect-ratio:421/398}
+.ogrid .card .lab{left:24px;bottom:24px;text-transform:none;font-size:16px;padding:12px 22px}
+.ogrid .card .circ{right:24px;bottom:24px;width:56px;height:56px}
+.other .btn{margin-top:36px}
+@media(max-width:900px){.pdp,.nut{grid-template-columns:1fr}.nut{padding:28px}.fgrid,.ogrid{grid-template-columns:1fr}.gal{grid-template-columns:1fr}.thumbs{grid-auto-flow:column;justify-content:start;order:2}.facts div{min-width:0;flex:1}}
+
+/* ===== v2: motion, hovers, glossy nav ===== */
+:root{--ease:cubic-bezier(.22,.8,.25,1)}
+/* glossy navbar */
+header{transition:top .3s var(--ease)}
+.nav{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.42));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.04),0 8px 30px rgba(32,32,31,.08);transition:box-shadow .3s,height .3s var(--ease),background .3s;overflow:visible}
+.nav::before{content:"";position:absolute;inset:1px 1px 50% 1px;border-radius:48px 48px 24px 24px;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));pointer-events:none}
+.nav::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%) no-repeat;background-size:250% 100%;background-position:120% 0;pointer-events:none;animation:sheen 7s 1.2s ease-in-out infinite}
+@keyframes sheen{0%,70%{background-position:120% 0}100%{background-position:-120% 0}}
+.nav>*{position:relative;z-index:1}
+header.scrolled .nav{height:64px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.6));box-shadow:inset 0 1px 0 #fff,0 12px 40px rgba(32,32,31,.14)}
+.nav ul a{position:relative;padding:6px 0;transition:color .2s}
+.roll{position:relative;display:inline-block;overflow:hidden;vertical-align:top;line-height:1.3}
+.roll>span,.roll::after{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.roll::after{content:attr(data-t);position:absolute;left:0;top:0;transform:translateY(105%);color:var(--red)}
+.nav ul a:hover .roll>span,.nav ul a:focus-visible .roll>span{transform:translateY(-105%)}
+.nav ul a:hover .roll::after,.nav ul a:focus-visible .roll::after{transform:translateY(0)}
+.nav ul a.on{color:var(--red)}
+.lang{border-radius:20px;transition:background .2s,color .2s}.lang:hover{background:rgba(224,15,38,.08);color:var(--red)}
+.nav .logo img{transition:transform .3s var(--ease)}.nav .logo:hover img{transform:scale(1.05) rotate(-2deg)}
+
+/* buttons: clear hover colours for every kind */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .2s var(--ease),background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s var(--ease)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.97)}
+.b-red:hover{background:var(--red2);color:#fff;box-shadow:0 10px 24px rgba(224,15,38,.35)}
+.b-yel:hover{background:#ffe81a;color:var(--ink);box-shadow:0 10px 24px rgba(200,170,0,.35)}
+.b-out:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.ftop .b-w:hover{background:#fff;color:var(--red);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+footer .b-yel:hover{background:#fff;color:var(--red)}
+.circ{transition:background .25s,transform .3s var(--ease)}
+.circ svg{transition:transform .3s var(--ease)}
+
+.card:hover .circ{background:var(--red2)}
+.ftop .b-w:hover .circ{background:var(--red)}
+.vctl button{transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+.vctl button:hover{background:var(--red2)}
+
+.chips button{transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.chips button:hover{border-color:var(--red);color:var(--red);background:#fff}
+.chips button[aria-pressed=true]{animation:pop .3s var(--ease)}
+@keyframes pop{50%{transform:scale(1.08)}}
+.fmid ul a,.brands a,.fbot a,.crumb a{transition:color .2s,opacity .2s}
+.fmid ul a:hover{color:var(--yel)}.brands a:hover,.fbot a:hover{color:var(--yel)}
+.fmid .tel:hover{color:var(--yel)}
+
+/* image hovers */
+.card{transition:transform .4s var(--ease),box-shadow .4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(32,32,31,.18)}
+.card img{transition:transform .8s var(--ease),filter .5s}
+.card:hover img{transform:scale(1.07);filter:saturate(1.15)}
+.card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);transform:translateX(-100%);transition:transform .9s var(--ease)}
+.card:hover::before{transform:translateX(100%)}
+.card .lab,.card .circ{z-index:2;transition:transform .3s var(--ease),background .25s}
+.card:hover .lab{transform:translateY(-4px)}
+.zoom{overflow:hidden;display:block}
+.zoom img{transition:transform .9s var(--ease),filter .5s}
+.zoom:hover img{transform:scale(1.06)}
+.hist .zoom{width:min(970px,100%);margin:0 auto;border-radius:40px;box-shadow:0 24px 50px #0003}
+.hist .zoom .bld{box-shadow:none;border-radius:0}
+.vrow .zoom{border-radius:42px}.vrow .zoom img{border-radius:0}
+.partners .zoom{border-radius:12px}
+.partners .zoom img{filter:grayscale(1) contrast(1.05);opacity:.85;transition:filter .5s,opacity .5s,transform .9s var(--ease)}
+.partners .zoom:hover img{filter:none;opacity:1;transform:scale(1.02)}
+.main{transition:box-shadow .4s}.main img{transition:transform .6s var(--ease)}
+.main:hover img:not(.out){transform:scale(1.04)}
+.thumbs button{transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}
+.thumbs button:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.15)}
+
+
+
+
+
+.ngrid a{transition:background .25s,transform .3s var(--ease),box-shadow .3s}
+.ngrid a:hover{background:#fff;transform:translateY(-5px);box-shadow:0 18px 36px rgba(32,32,31,.12)}
+.ngrid a:hover h4{color:var(--red)}
+.ngrid h4{transition:color .2s}.ngrid .d svg{transition:transform .3s var(--ease)}
+.ngrid a:hover .d svg{color:var(--red)}
+
+
+
+/* hero entrance + motion */
+.hero .ph{animation:heroIn 1.2s var(--ease) backwards}
+@keyframes heroIn{from{opacity:0;transform:translateX(60px) scale(1.04)}}
+.hero .txt>*{animation:up .9s var(--ease) both}
+.hero .txt>:nth-child(2){animation-delay:.12s}.hero .txt>:nth-child(3){animation-delay:.24s}.hero .txt>:nth-child(4){animation-delay:.36s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.dots i:first-child{position:relative;overflow:hidden;background:#f3b0b8}
+.dots i:first-child::after{content:"";position:absolute;inset:0;background:var(--red);transform-origin:left;animation:prog 5s linear infinite}
+@keyframes prog{from{transform:scaleX(0)}}
+.pill{transition:transform .3s var(--ease)}.pill:hover{transform:rotate(1.5deg) scale(1.04)}
+
+@keyframes bob{50%{transform:translateY(-12px)}}
+.vtx h3,.vtx p{transition:opacity .25s,transform .25s var(--ease)}
+.vtx.sw h3,.vtx.sw p{opacity:0;transform:translateY(10px)}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.l{transform:translateX(-40px)}.rv.r{transform:translateX(40px)}.rv.s{transform:scale(.92)}
+.rv.l.in,.rv.r.in,.rv.s.in{transform:none}
+#top-btn{position:fixed;right:20px;bottom:20px;z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease),background .2s}
+#top-btn.show{opacity:1;transform:none;pointer-events:auto}#top-btn:hover{background:var(--red2)}
+#top-btn svg{width:22px;height:22px;transform:rotate(-90deg)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* flavour cards: static -> hover burst */
+.fl{display:block;text-align:center;outline:none}
+.stage{position:relative;height:350px;display:grid;place-items:center}
+.disc{position:absolute;width:320px;height:320px;max-width:86%;aspect-ratio:1;height:auto;border-radius:50%;background:#fb5b5b;transition:transform .6s var(--ease),background .4s}
+.fl .bar{position:relative;z-index:2;width:min(372px,100%);height:auto;max-width:none;filter:drop-shadow(0 10px 14px rgba(80,0,0,.25));transition:transform .6s cubic-bezier(.34,1.56,.64,1),filter .4s}
+.fl .g{position:absolute;z-index:1;left:50%;top:50%;width:var(--w,40px);height:auto;max-width:none;opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0deg);transition:transform .7s cubic-bezier(.34,1.56,.64,1) var(--d),opacity .35s var(--d);filter:drop-shadow(0 6px 8px rgba(80,0,0,.25))}
+.fl:hover .g,.fl:focus-visible .g{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--s)) rotate(var(--r))}
+.fl:hover .bar,.fl:focus-visible .bar{transform:rotate(-9deg) scale(1.05);filter:drop-shadow(0 18px 22px rgba(80,0,0,.3))}
+.fl:hover .disc,.fl:focus-visible .disc{transform:scale(1.04);background:#ff6b6b}
+.fgrid .fl img{margin:0}
+.fbtn{display:inline-block;background:#fff;color:var(--ink);font-weight:700;font-size:17px;border-radius:24px;padding:12px 26px;margin-top:6px;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .35s,transform .45s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s;box-shadow:0 8px 20px rgba(80,0,0,.2)}
+.fl:hover .fbtn,.fl:focus-visible .fbtn{opacity:1;transform:none}
+.fbtn:hover{background:var(--yel)}
+@media(hover:none){.fbtn{opacity:1;transform:none}}
+
+/* companies list: row fill + text roll on hover (reference-style) */
+.clist li{position:relative}
+.clist li::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:#ddd;transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) var(--d,0s)}
+.clist li:first-child::before{transform:scaleX(1)}
+.clist li a{position:relative;overflow:hidden;isolation:isolate;padding:18px 20px;border-bottom:0;transition:color .45s var(--ease)}
+.clist li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:#ddd;transform-origin:left;transition:transform 1s var(--ease) var(--d,0s)}
+.clist li.rv:not(.in)::after{transform:scaleX(0)}
+.clist li a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.clist li a:hover::before,.clist li a:focus-visible::before{transform:scaleY(1);transform-origin:top}
+.clist li a:hover,.clist li a:focus-visible{color:#fff}
+.clist li a:hover .txt span,.clist li a:focus-visible .txt span{color:#fff}
+.clist .txt{display:block;flex:1}
+.clist .txt>div{transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.clist li a:hover .txt>div{transform:translateX(12px)}
+.clist .txt span{transition:color .45s}
+.clist .circ{color:#fff;transition:background .4s,color .4s,transform .5s cubic-bezier(.7,0,.2,1)}
+.clist li a:hover .circ{background:#fff;color:var(--red)}
+
+
+/* arrow loop: arrow exits right, re-enters from left; no shadows behind round buttons */
+.circ,.vctl button,#top-btn{overflow:hidden;box-shadow:none!important}
+.circ svg,.vctl button svg,#top-btn svg,.ngrid .d svg{--b:rotate(0deg);transform:var(--b)}
+.vctl button svg.back{--b:scaleX(-1)}
+#top-btn svg{--b:rotate(-90deg)}
+@keyframes aloop{0%{transform:var(--b) translateX(0);opacity:1}45%{transform:var(--b) translateX(160%);opacity:0}46%{transform:var(--b) translateX(-160%);opacity:0}100%{transform:var(--b) translateX(0);opacity:1}}
+a:hover .circ svg,.btn:hover .circ svg,.vctl button:hover svg,#top-btn:hover svg,.ngrid a:hover .d svg,a:focus-visible .circ svg{animation:aloop .6s cubic-bezier(.6,0,.3,1)}
+
+/* buttons: text roll + arrow loop, no lift, no shadow */
+.btn,.btn:hover,.btn:active{transform:none!important;box-shadow:none!important}
+.btn::after{display:none}
+.btn .roll::after{color:inherit}
+.btn:hover .roll>span,.btn:focus-visible .roll>span{transform:translateY(-105%)}
+.btn:hover .roll::after,.btn:focus-visible .roll::after{transform:translateY(0)}
+.btn .ba{width:18px;height:18px;flex:none;overflow:visible}
+.btn:hover .ba{animation:aloop .6s cubic-bezier(.6,0,.3,1)}
+.btn .bax{display:inline-flex;overflow:hidden;padding:2px}
+.fbtn .roll::after{color:inherit}
+.fl:hover .fbtn .roll>span{transform:translateY(-105%)}.fl:hover .fbtn .roll::after{transform:none}
+
+/* 3D perspective tilt on all photos */
+.tilt{transition:transform .35s var(--ease),box-shadow .4s;position:relative}
+.zoom.tilt::after,.main.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 55%);opacity:0;transition:opacity .4s}
+.zoom.tilt:hover::after,.main.tilt:hover::after{opacity:1}
+
+
+/* three floating product photos, each with its own motion */
+.floats{position:relative;width:100%;max-width:1512px;margin:30px auto 0;aspect-ratio:1512/720}
+.fw{position:absolute}
+.fi{display:block}
+.fw img{width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(60,20,0,.12));transition:transform .7s cubic-bezier(.34,1.56,.64,1),filter .5s}
+.fw-left{animation:bobA 7s ease-in-out infinite}
+.fw-mid{animation:bobB 5.5s ease-in-out -2s infinite}
+.fw-right{animation:bobC 8s ease-in-out -4s infinite}
+@keyframes bobA{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-16px) rotate(-2deg)}}
+@keyframes bobB{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@keyframes bobC{0%,100%{transform:translate(0,0) rotate(0)}33%{transform:translate(-8px,-10px) rotate(2deg)}66%{transform:translate(4px,-18px) rotate(-1deg)}}
+.fw-left:hover img{transform:rotate(-10deg) scale(1.08)}
+.fw-mid:hover img{transform:translateY(-24px) rotate(8deg) scale(1.12)}
+.fw-right:hover img{transform:rotate(12deg) scale(1.07) translateX(-10px)}
+.fw:hover img{filter:drop-shadow(0 30px 36px rgba(60,20,0,.22))}
+.fw:hover{animation-play-state:paused;z-index:2}
+
+/* mega dropdown (sitemap) */
+header{z-index:40}
+.mega{position:absolute;left:50%;top:calc(100% + 10px);width:min(1311px,100% - 24px);transform:translateX(-50%);border-radius:32px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.78));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 24px 60px rgba(32,32,31,.14);overflow:hidden;height:0;opacity:0;visibility:hidden;transition:height .45s cubic-bezier(.4,0,.2,1),opacity .3s,visibility 0s .45s}
+.mega.open{opacity:1;visibility:visible;transition:height .45s cubic-bezier(.4,0,.2,1),opacity .2s,visibility 0s}
+.mega-in{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:40px;padding:40px 56px 46px}
+.mcol h6{margin:0 0 16px;font-size:13px;font-weight:500;color:#86868b}
+.mcol ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.mcol a{display:inline-block;color:var(--ink);transition:color .2s}
+.mcol a:hover,.mcol a:focus-visible{color:var(--red)}
+.mcol.big a{font-size:clamp(22px,2vw,27px);font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.mcol.big ul{gap:8px}
+.mcol.small a{font-size:15px;font-weight:600}
+.mcol a small{display:block;font-size:12px;font-weight:500;color:#86868b;margin-top:1px}
+.mcol .soon{opacity:.45;pointer-events:none}
+.mcol .soon::after{content:" · tez orada";font-size:12px;font-weight:500}
+.mega .mcol li{opacity:0;transform:translateY(-8px)}
+.mega.open .mcol li{opacity:1;transform:none;transition:opacity .35s var(--ease) var(--d),transform .45s var(--ease) var(--d)}
+.mega .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 22px;padding-top:20px;border-top:1px solid #e5e5e0;font-size:14px;font-weight:600}
+.mega .foot a{color:var(--red)}
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(32,32,31,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .4s,visibility 0s}
+.nav ul li.cur>a{color:var(--red)}
+.nav ul li>a .chev{display:none}
+@media(max-width:1180px){
+  .mega,.scrim{display:none}
+  .nav ul.open{max-height:calc(100vh - 120px);overflow:auto;gap:4px}
+  .nav ul.open li>a{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+  .nav ul li>a .chev{display:inline-block;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .3s;margin-left:12px}
+  .nav ul li.x>a .chev{transform:rotate(-135deg)}
+  .sub{display:none;padding:2px 0 12px 14px;border-left:2px solid var(--red);margin:0 0 8px}
+  .nav ul li.x .sub{display:grid;gap:8px}
+  .sub a{font-weight:500;font-size:15px}
+  .sub h6{margin:8px 0 2px;font-size:12px;color:#86868b;font-weight:500}
+}
+@media(min-width:1181px){.sub{display:none}}
+
+/* QA fixes */
+.hero .ph{will-change:transform}
+@media(max-width:900px){.thumbs{overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.thumbs::-webkit-scrollbar{display:none}.thumbs button{width:64px;height:64px;flex:none}}
+@media(max-width:700px){.hist .bg{bottom:0;height:calc(100% - 60px)}.hist{padding-bottom:120px}.hist .after{color:#fff}
+  .flv{padding:70px 0 80px;margin:40px 8px 0;border-radius:32px;background:var(--red)}.flv svg.bg{display:none}.stage{height:280px}.disc{width:250px}}
+
+/* gallery switcher */
+.main{position:relative;background:#f4f4f0;border-radius:32px}
+.main img{object-fit:cover;transition:opacity .25s,transform .6s var(--ease),filter .25s}
+.main img.out{opacity:0;transform:scale(.97);filter:blur(4px)}
+.main .badge{position:absolute;left:24px;top:24px;z-index:2;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px}
+.thumbs button{background:#f4f4f0;border-radius:16px}
+.thumbs button[aria-current=true]{border-color:var(--red)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<header>
+  <nav class="nav" aria-label="Asosiy menyu">
+    <a class="logo" href="#top" aria-label="N’MEDOV bosh sahifa"><img src="img/logo.png" alt="N’MEDOV — Better Idea. Better World."></a>
+    <ul id="menu">
+      <li data-m="holding"><a href="#holding"><span class="roll" data-t="Holding haqida"><span>Holding haqida</span></span></a></li>
+      <li data-m="ishlab"><a href="#companies"><span class="roll" data-t="Ishlab chiqarish"><span>Ishlab chiqarish</span></span></a></li>
+      <li data-m="mahsulot"><a href="#products"><span class="roll" data-t="Mahsulotlar"><span>Mahsulotlar</span></span></a></li>
+      <li data-m="sertifikat"><a href="#values"><span class="roll" data-t="Sertifikatlar"><span>Sertifikatlar</span></span></a></li>
+      <li data-m="karyera"><a href="#news"><span class="roll" data-t="Karyera"><span>Karyera</span></span></a></li>
+      <li data-m="kontakt"><a href="#contact"><span class="roll" data-t="Kontaktlar"><span>Kontaktlar</span></span></a></li>
+    </ul>
+    <a class="btn b-red" href="#contact">Bog‘lanish</a>
+    <button class="lang" type="button" id="lang" title="Til (hozircha faqat o‘zbekcha)">RU</button>
+    <button class="burger" type="button" id="burger" aria-label="Menyu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  </nav>
+  <div class="mega" id="mega" aria-hidden="true"><div class="mega-in" id="megaIn"></div></div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<main id="home">
+  <section class="hero" id="top">
+    <img class="ph" src="img/hero.webp" alt="Ota va o‘g‘il shokoladli pasta surtilgan non bilan">
+    <div class="txt">
+      <small>Shiorimiz</small>
+      <h1>Ajoyib g‘oya – g‘aroyib dunyo</h1>
+      <p>Har bir oningizni yanada shirinroq qilish uchun mehr bilan mazali shirinliklar tayyorlaymiz!</p>
+      <a class="btn b-red" href="#products">Katalogni ko‘rish</a>
+    </div>
+  </section>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <section class="hist" id="holding">
+    <p class="eyebrow" style="margin-top:50px">Tariximiz</p>
+    <svg class="bg" viewBox="0 0 1512 702" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40C180 0 330 60 520 40S880-10 1080 30 1380 60 1512 20V640C1340 600 1180 690 980 670S620 600 420 640 120 700 0 660Z"/></svg>
+    <div class="wrap center">
+      <span class="pill">Holding haqida</span>
+      <p>N’MEDOV — oziq-ovqat sanoati va tibbiyot sohalarida faoliyat yurituvchi oltita kompaniyani birlashtirgan O‘zbekiston xoldingi.</p>
+      <div class="zoom rv s"><img class="bld" src="img/building.jpg" alt="N’MEDOV ishlab chiqarish binosi"></div>
+    </div>
+    <p class="after wrap">Faoliyatimizni 2006-yilda shokoladli pasta ishlab chiqarishdan boshladik. Bugun mahsulotlarimiz O‘zbekistonning barcha hududlarida sotiladi va 20 dan ortiq mamlakatga eksport qilinadi.</p>
+  </section>
+
+  <section class="comps wrap" id="companies">
+    <span class="pill">Tarkibimizdagi kompaniyalar</span>
+    <ul class="clist" id="clist"></ul>
+  </section>
+  <div class="floats" aria-label="Mahsulotlarimizdan"><div class="fw fw-left" style="left:2.18%;top:7.64%;width:28.97%"><div class="fi"><img src="img/fl-left.webp" alt="Sariyog‘li pechenye" loading="lazy"></div></div><div class="fw fw-mid" style="left:35.65%;top:38.75%;width:27.31%"><div class="fi"><img src="img/fl-mid.webp" alt="Pankeyk" loading="lazy"></div></div><div class="fw fw-right" style="left:69.71%;top:12.36%;width:28.04%"><div class="fi"><img src="img/fl-right.webp" alt="Shokoladli krekerlar" loading="lazy"></div></div></div>
+
+  <section class="cats wrap" id="products">
+    <p class="eyebrow">Mahsulotlar</p>
+    <div class="cgrid">
+      <a class="card sq" href="#product"><img src="img/cat-qandolat.jpg" alt="Qandolat mahsulotlari" loading="lazy"><span class="lab">Qandolat mahsulotlari</span><span class="circ"><svg><use href="#ar"/></svg></span></a>
+      <a class="card sq" href="#product"><img src="img/cat-un.jpg" alt="Un mahsulotlari" loading="lazy"><span class="lab">Un mahsulotlari</span><span class="circ"><svg><use href="#ar"/></svg></span></a>
+      <a class="card wide" href="#product"><img src="img/cat-yog.jpg" alt="Yog‘ mahsulotlari" loading="lazy"><span class="lab">Yog‘ mahsulotlari</span><span class="circ"><svg><use href="#ar"/></svg></span></a>
+    </div>
+  </section>
+
+  <section class="partners wrap">
+    <p class="eyebrow">Hamkorlarimiz</p>
+    <div class="zoom rv"><img src="img/partners.jpg" alt="Hamkorlar: Bühler, Sollich, Caotech, AAK, Eurosnab" loading="lazy"></div>
+  </section>
+
+  <section class="values wrap" id="values">
+    <p class="eyebrow">Kompaniya qadriyatlari</p>
+    <div class="vrow">
+      <div class="zoom rv l"><img src="img/values.jpg" alt="N’MEDOV xodimi ishlab chiqarishda" loading="lazy"></div>
+      <div class="vtx rv r" id="vtx" aria-live="polite">
+        <h3 id="vt"></h3><p id="vd"></p>
+        <div class="vctl">
+          <button type="button" id="vprev" aria-label="Oldingi"><svg class="back"><use href="#ar"/></svg></button>
+          <span><b id="vn">01</b> / <span id="vc"></span></span>
+          <button type="button" id="vnext" aria-label="Keyingi"><svg><use href="#ar"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="news wrap" id="news">
+    <p class="eyebrow">Yangiliklar</p>
+    <div class="ngrid" id="ngrid"></div>
+    <a class="btn b-yel" href="#news">Barcha yangiliklar</a>
+  </section>
+</main>
+
+<main id="product" hidden>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Yo‘l"><a href="#top">Bosh sahifa</a> / <a href="#products">Mahsulotlar</a> / <a href="#products">Qandolat mahsulotlari</a> / <b>Chococream shokoladli pasta</b></nav>
+    <section class="pdp">
+      <div class="gal">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="main"><img id="mainimg" src="img/gal/g1.webp" alt="Strobar shokoladli batonchik"><span class="badge">YANGI</span></div>
+      </div>
+      <div class="pinfo">
+        <span class="tag">Qandolat mahsulotlari</span>
+        <h1>Strobar shokoladli batonchik</h1>
+        <div class="sub">Ishlab chiqaruvchi · N’MEDOV holdingi · Chococream</div>
+        <h6>Mavjud ta’mlar</h6>
+        <div class="chips" data-g="t"><button aria-pressed="true">Yeryong‘oqli</button><button aria-pressed="false">Kokosli</button><button aria-pressed="false">Pistali</button></div>
+        <h6>Mavjud qadoqlar</h6>
+        <div class="chips" data-g="q"><button aria-pressed="true">200 g</button><button aria-pressed="false">300 g</button><button aria-pressed="false">400 g</button><button aria-pressed="false">600 g</button><button aria-pressed="false">900 kg</button></div>
+        <div class="facts"><div><b>12 oy</b><span>Saqlash muddati</span></div><div><b>Plastik idish</b><span>Qadoq turi</span></div></div>
+        <div class="pacts"><a class="btn b-red" href="#contact">Biz bilan bog‘lanish</a><a class="btn b-out" href="#products">Barcha mahsulotlar</a></div>
+      </div>
+    </section>
+    <section class="desc">
+      <h2>Mahsulot tavsifi</h2>
+      <p>Nozik shokoladli ta’m va yumshoq tuzilishga ega pasta. Nonga surtish, qandolat mahsulotlarini tayyorlash va nonushta uchun mos. Har bir idish N’MEDOV sifat nazoratidan o‘tadi va mijozga qulay qadoqda yetkaziladi.</p>
+    </section>
+    <section class="nut">
+      <div>
+        <h2>Tarkibi va ozuqaviy qiymati</h2>
+        <p>TARKIBI: shakar, o‘simlik yog‘i, kakao kukuni, quruq sut, yong‘oq, emulgator (soya lesitini), vanilin.</p>
+        <p class="al">ALLERGENLAR: sut, yong‘oq, soya.</p>
+        <p class="note">Eslatma: qiymatlar namuna sifatida berilgan.</p>
+      </div>
+      <table><tbody>
+        <tr><td>Porsiya hajmi</td><td>100 g</td></tr>
+        <tr><td>Energiya</td><td>540 kkal</td></tr>
+        <tr><td>Yog‘lar</td><td>32 g</td></tr>
+        <tr class="in"><td>shundan to‘yingan</td><td>11 g</td></tr>
+        <tr><td>Uglevodlar</td><td>56 g</td></tr>
+        <tr class="in"><td>shundan shakar</td><td>48 g</td></tr>
+        <tr><td>Oqsil</td><td>5 g</td></tr>
+        <tr><td>Tuz</td><td>0,1 g</td></tr>
+      </tbody></table>
+    </section>
+  </div>
+  <section class="flv">
+    <svg class="bg" viewBox="0 0 1512 800" preserveAspectRatio="none" aria-hidden="true"><path fill="#e00f26" d="M0 30C200 70 420 80 700 40S1250 -20 1512 30V770C1300 720 1100 720 820 760S300 800 0 740Z"/></svg>
+    <div class="wrap">
+      <small>BOSHQA TA’MLAR</small>
+      <h2>Ta’mingizni tanlang</h2>
+      <div class="fgrid"><a class="fl" href="#product" aria-label="Strobar Yer yong‘oqli"><div class="stage"><span class="disc"></span><img class="g" src="img/flv/peanut1.png" alt="" style="--w:38px;--s:1;--x:-105px;--y:-95px;--r:-30deg;--d:0s"><img class="g" src="img/flv/peanut2.png" alt="" style="--w:38px;--s:1;--x:100px;--y:-105px;--r:40deg;--d:0.05s"><img class="g" src="img/flv/peanut3.png" alt="" style="--w:38px;--s:1;--x:20px;--y:110px;--r:15deg;--d:0.1s"><img class="g" src="img/flv/peanut1.png" alt="" style="--w:38px;--s:1;--x:-130px;--y:85px;--r:70deg;--d:0.08s"><img class="bar" src="img/flv/bar-yeryongoq.png" alt="Strobar Yer yong‘oqli"></div><span class="fbtn">Yer yong‘oqli</span></a><a class="fl" href="#product" aria-label="Strobar Kokosli"><div class="stage"><span class="disc"></span><img class="g" src="img/flv/coco1.png" alt="" style="--w:54px;--s:1;--x:-110px;--y:-100px;--r:-20deg;--d:0s"><img class="g" src="img/flv/coco2.png" alt="" style="--w:54px;--s:1;--x:115px;--y:-100px;--r:25deg;--d:0.05s"><img class="g" src="img/flv/coco3.png" alt="" style="--w:54px;--s:1;--x:10px;--y:112px;--r:-10deg;--d:0.1s"><img class="bar" src="img/flv/bar-kokos.png" alt="Strobar Kokosli"></div><span class="fbtn">Kokosli</span></a><a class="fl" href="#product" aria-label="Strobar Pistali"><div class="stage"><span class="disc"></span><img class="g" src="img/flv/pista1.png" alt="" style="--w:50px;--s:1;--x:-100px;--y:-100px;--r:-25deg;--d:0s"><img class="g" src="img/flv/pista2.png" alt="" style="--w:50px;--s:1;--x:110px;--y:-90px;--r:35deg;--d:0.05s"><img class="g" src="img/flv/pista3.png" alt="" style="--w:50px;--s:1;--x:-10px;--y:115px;--r:160deg;--d:0.1s"><img class="bar" src="img/flv/bar-pista.png" alt="Strobar Pistali"></div><span class="fbtn">Pistali</span></a></div>
+    </div>
+  </section>
+  <section class="other wrap">
+    <p class="eyebrow">Mahsulotlar</p>
+    <h2>Boshqa mahsulotlarimiz</h2>
+    <div class="ogrid">
+      <a class="card" href="#product"><img src="img/other-pasta.jpg" alt="Sladok zavariki" loading="lazy"><span class="lab">Yong‘oqli pasta</span><span class="circ"><svg><use href="#ar"/></svg></span></a>
+      <a class="card" href="#product"><img src="img/other-vafli.jpg" alt="Two Bite shokoladli vafli" loading="lazy"><span class="lab">Shokoladli vafli</span><span class="circ"><svg><use href="#ar"/></svg></span></a>
+      <a class="card" href="#product"><img src="img/other-pechenye.jpg" alt="Sahara pechenye" loading="lazy"><span class="lab">Pechenye</span><span class="circ"><svg><use href="#ar"/></svg></span></a>
+    </div>
+    <a class="btn b-yel" href="#products">Barcha mahsulotlar</a>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="fin">
+    <div class="ftop">
+      <h2>Hamkorlik qilamizmi?</h2>
+      <div class="acts">
+        <a class="btn b-w" href="#contact">Biz bilan bog‘lanish <span class="circ"><svg><use href="#ar"/></svg></span></a>
+        <a class="btn b-yel" href="#contact">Ekskursiyaga yozilish</a>
+      </div>
+    </div>
+    <div class="fmid">
+      <div>
+        <img src="img/logo-white.jpg" alt="N’MEDOV" width="196" height="56">
+        <a class="tel" href="tel:+998712280088">+998 71 228 00 88</a>
+        <address>Toshkent, Olmazor tumani,<br>Bayroqtol ko‘chasi, 50</address>
+      </div>
+      <div><h5>Mahsulotlar</h5><ul><li><a href="#products">Mahsulotlar katalogi</a></li><li><a href="#products">Qandolat mahsulotlari</a></li><li><a href="#products">Un mahsulotlari</a></li><li><a href="#products">Yog‘-moy mahsulotlari</a></li></ul></div>
+      <div><h5>Kompaniya</h5><ul><li><a href="#holding">Holding haqida</a></li><li><a href="#contact">Hamkorlik</a></li><li><a href="#news">Yangiliklar</a></li><li><a href="#news">Bo‘sh ish o‘rinlari</a></li></ul></div>
+      <div><h5>Ijtimoiy tarmoqlar</h5><ul><li><a href="https://www.instagram.com/nmedovuz/">Instagram</a></li><li><a href="https://www.facebook.com/nmedovuz/">Facebook</a></li><li><a href="https://www.youtube.com/channel/UChKSnDLYIRSKgNK4mKlQKQg">YouTube</a></li><li><a href="https://uz.linkedin.com/company/n-medov">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2012–2026 N’MEDOV</span><a href="#top">Sahifa boshiga</a></div>
+    <div class="brands"><a href="#companies">Ardent Foods</a><a href="#companies">Finland Butter</a><a href="#companies">Crafers</a><a href="#companies">N’Medical</a><a href="#companies">Chococream</a><a href="#companies">Glory Food</a></div>
+  </div>
+</footer>
+<button id="top-btn" type="button" aria-label="Sahifa boshiga"><svg><use href="#ar"/></svg></button>
+
+<script>
+{
+const comps=[["Glory Food","shokoladli konfetlar va qandolat mahsulotlari."],["Chococream","shokoladli va yong‘oqli pastalar."],["Ardent Foods","tez tayyorlanadigan lapsha va shokoladli batonchiklar."],["Finland Butter","sariyog‘ va yog‘-moy mahsulotlari."],["Crafers","shokolad, vafli, pechenye va boshqa shirinliklar."],["N’Medical","tibbiy diagnostika va shifokor maslahatlari."]];
+document.getElementById('clist').innerHTML=comps.map(([n,d])=>`<li><a href="#companies"><span class="txt"><div><b>${n}</b><span>${d}</span></div></span><span class="circ"><svg><use href="#ar"/></svg></span></a></li>`).join('');
+
+const news=["Shokolad qoplamali pechenye","Mokka pechenyesi","Sariyog‘ ta’mli pechenye","Shokoladli krekerlar"];
+document.getElementById('ngrid').innerHTML=news.map(t=>`<a href="#news"><div class="d"><span>29-may, 2024</span><svg width="18" height="18"><use href="#ar"/></svg></div><h4>${t}</h4></a>`).join('');
+
+const vals=[["Sifat","Har bir mahsulotimiz va xizmatimiz eng yuqori sifat talablariga javob berishi uchun ishlaymiz."],["Ishonch","Hamkorlarimiz va iste’molchilarimiz bilan uzoq muddatli, ochiq munosabatlar quramiz."],["Innovatsiya","Zamonaviy uskunalar va yangi retseptlar orqali doimo rivojlanamiz."]];
+let vi=0;const vt=document.getElementById('vt'),vd=document.getElementById('vd'),vn=document.getElementById('vn');
+document.getElementById('vc').textContent=String(vals.length).padStart(2,'0');
+const vx=document.getElementById('vtx');let first=true;const showV=()=>{const f=()=>{vt.textContent=vals[vi][0];vd.textContent=vals[vi][1];vn.textContent=String(vi+1).padStart(2,'0');vx.classList.remove('sw')};if(first){first=false;f();return}vx.classList.add('sw');setTimeout(f,220)};
+document.getElementById('vprev').onclick=()=>{vi=(vi+vals.length-1)%vals.length;showV()};
+document.getElementById('vnext').onclick=()=>{vi=(vi+1)%vals.length;showV()};
+showV();
+
+const th=[1,2,3,4,5];const tw=document.getElementById('thumbs'),mi=document.getElementById('mainimg');
+tw.innerHTML=th.map(i=>`<button type="button" aria-current="${i===1}" aria-label="Rasm ${i}"><img src="img/gal/t${i}.webp" alt=""></button>`).join('');th.slice(1).forEach(i=>{const im=new Image();im.src=`img/gal/g${i}.webp`});
+tw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=[...tw.children].indexOf(b)+1;if(b.getAttribute('aria-current')==='true')return;[...tw.children].forEach(x=>x.setAttribute('aria-current',x===b));mi.classList.add('out');setTimeout(()=>{mi.src=`img/gal/g${i}.webp`;const done=()=>mi.classList.remove('out');if(mi.complete)requestAnimationFrame(done);else mi.onload=done},220)});
+
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+
+
+/* mega dropdown built from the sitemap */
+const M={
+holding:{c:[{h:'Holding haqida',b:1,l:[['Guruhdagi 6 kompaniya','#companies'],['Rahbariyat va tuzilma','#holding'],['Tarix va ko‘rsatkichlar','#holding'],['Missiya va loyihalar','#values'],['Jamoa hayoti','#values'],['Yangiliklar','#news']]},
+  {h:'Kompaniyalar',l:[['Glory Food','#companies'],['Chococream','#companies'],['Ardent Foods','#companies'],['Finland Butter','#companies'],['Crafers','#companies','Rasmiy sayt'],['N’Medical','#companies','Rasmiy sayt']]},
+  {h:'Hamkorlar uchun',l:[['Savdo tarmoqlari va distribyutorlar','#contact'],['Importyorlar','#contact','EN katalog · sertifikatlar · eksport'],['Yetkazib beruvchilar','#contact'],['Tenderlar','#contact'],['Xarid shartlari','#contact'],['Hamkorlik arizasi','#contact']]}]},
+ishlab:{c:[{h:'Ishlab chiqarish',b:1,l:[['Ishlab chiqarish maydonlari','#holding'],['Uskunalar va liniyalar','#holding'],['Sifat nazorati','#values'],['Maydon sertifikatlari','#values']]},
+  {h:'Maydon sahifasi',l:[['Manzil','#holding'],['Mahsulot turlari','#products'],['Quvvat','#holding']]},
+  {h:'Tezkor havolalar',l:[['Sotuv va eksport','#contact'],['Ekskursiyaga yozilish','#contact'],['Sifat bo‘limi','#contact']]}]},
+mahsulot:{c:[{h:'Mahsulotlar',b:1,l:[['Katalog','#products'],['Brendlar','#products'],['Yangi mahsulotlar','#product'],['Mahsulotlar ro‘yxati','#products']]},
+  {h:'Toifalar',l:[['Qandolat mahsulotlari','#products'],['Un mahsulotlari','#products'],['Yog‘-moy mahsulotlari','#products']]},
+  {h:'Ko‘proq',l:[['Qidiruv','#products','Nomi yoki artikuli bo‘yicha'],['PDF katalogni yuklab olish','#products'],['Sotuv bilan bog‘lanish','#contact'],['Retseptlar','#products',null,1]]}]},
+sertifikat:{c:[{h:'Sertifikatlar',b:1,l:[['Amaldagi hujjatlar reyestri','#values'],['Sertifikat ma’lumotlari','#values'],['Sertifikat PDF fayllari','#values']]},
+  {h:'Hujjat bo‘yicha',l:[['Raqam va beruvchi tashkilot','#values'],['Amal qilish sohasi va muddati','#values']]},
+  {h:'Ko‘proq',l:[['Tarjima so‘rovi','#contact','EN versiyasidagi aloqa'],['Maydon sertifikatlari','#values']]}]},
+karyera:{c:[{h:'Karyera',b:1,l:[['Ochiq vakansiyalar','#news'],['Holdingda ishlash','#news'],['Tanlov bosqichlari','#news']]},
+  {h:'Nomzodlar uchun',l:[['Ariza yuborish','#contact','Aloqa ma’lumotlari va rezyume'],['Vakansiya sahifasi','#news','Kompaniya · shahar · talablar']]},
+  {h:'Ko‘proq',l:[['Jamoa hayoti','#values'],['HR bo‘limi','#contact']]}]},
+kontakt:{c:[{h:'Kontaktlar',b:1,l:[['Sotuv bo‘limi','#contact'],['Eksport bo‘limi','#contact'],['Xaridlar bo‘limi','#contact'],['HR bo‘limi','#contact'],['Sifat bo‘limi','#contact']]},
+  {h:'Boshqa murojaatlar',l:[['PR va umumiy savollar','#contact'],['Tibbiy murojaatlar','#contact','N’Medical sayti orqali'],['Holding rekvizitlari','#contact']]},
+  {h:'Ijtimoiy tarmoqlar',l:[['Instagram','https://www.instagram.com/nmedovuz/'],['Facebook','https://www.facebook.com/nmedovuz/'],['YouTube','https://www.youtube.com/channel/UChKSnDLYIRSKgNK4mKlQKQg'],['LinkedIn','https://uz.linkedin.com/company/n-medov']]}]}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const li=([n,h,sm,soon],i)=>`<li style="--d:${.04+i*.035}s"><a href="${h}"${soon?' class="soon" tabindex="-1"':''}>${esc(n)}${sm?`<small>${esc(sm)}</small>`:''}</a></li>`;
+const panel=k=>M[k].c.map(c=>`<div class="mcol ${c.b?'big':'small'}"><h6>${esc(c.h)}</h6><ul>${c.l.map(li).join('')}</ul></div>`).join('')+`<div class="foot"><a href="#contact">Biz bilan bog‘lanish →</a><a href="tel:+998712280088">+998 71 228 00 88</a></div>`;
+const mega=document.getElementById('mega'),mIn=document.getElementById('megaIn'),scrim=document.getElementById('scrim');
+let cur=null,tmr=null;
+const openM=k=>{clearTimeout(tmr);if(cur===k)return;const was=!!cur;cur=k;
+  document.querySelectorAll('#menu li').forEach(l=>l.classList.toggle('cur',l.dataset.m===k));
+  if(was){mega.classList.remove('open');void mega.offsetWidth}
+  mIn.innerHTML=panel(k);mega.style.height=mIn.offsetHeight+'px';mega.classList.add('open');mega.setAttribute('aria-hidden','false');scrim.classList.add('on')};
+const closeM=()=>{cur=null;mega.classList.remove('open');mega.style.height='0px';mega.setAttribute('aria-hidden','true');scrim.classList.remove('on');document.querySelectorAll('#menu li').forEach(l=>l.classList.remove('cur'))};
+const later=()=>{clearTimeout(tmr);tmr=setTimeout(closeM,180)};
+const desk=()=>matchMedia('(min-width:1181px)').matches;
+document.querySelectorAll('#menu li[data-m]').forEach(l=>{
+  const k=l.dataset.m,a=l.querySelector('a');
+  a.insertAdjacentHTML('beforeend','<i class="chev" aria-hidden="true"></i>');
+  a.setAttribute('aria-haspopup','true');
+  l.insertAdjacentHTML('beforeend',`<div class="sub">${M[k].c.map(c=>`<h6>${esc(c.h)}</h6>`+c.l.filter(x=>!x[3]).map(([n,h])=>`<a href="${h}">${esc(n)}</a>`).join('')).join('')}</div>`);
+  l.addEventListener('mouseenter',()=>{if(desk())openM(k)});
+  l.addEventListener('mouseleave',()=>{if(desk())later()});
+  a.addEventListener('focus',()=>{if(desk())openM(k)});
+  a.addEventListener('click',e=>{if(!desk()){e.preventDefault();e.stopPropagation();l.classList.toggle('x')}else{closeM()}});
+});
+mega.addEventListener('mouseenter',()=>clearTimeout(tmr));
+mega.addEventListener('mouseleave',later);
+mega.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});
+scrim.addEventListener('mouseenter',closeM);scrim.addEventListener('click',closeM);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+document.addEventListener('focusin',e=>{if(cur&&!e.target.closest('header'))closeM()});
+addEventListener('resize',()=>{if(cur)mega.style.height=mIn.offsetHeight+'px'});
+const menu=document.getElementById('menu'),bg=document.getElementById('burger');
+bg.onclick=()=>{const o=menu.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+menu.addEventListener('click',e=>{if(e.target.closest('.sub a')||desk()){menu.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+
+const home=document.getElementById('home'),prod=document.getElementById('product');
+const homeIds=new Set(['top','holding','companies','products','values','news']);
+const route=()=>{const h=location.hash.slice(1);const isP=h==='product';prod.hidden=!isP;home.hidden=isP;if(isP)scrollTo(0,0);else if(h&&homeIds.has(h))document.getElementById(h).scrollIntoView()};
+addEventListener('hashchange',route);route();
+const reIO=()=>document.querySelectorAll(".rv:not(.in)").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("in")});addEventListener("hashchange",()=>setTimeout(reIO,50));
+
+/* wrap button labels for the roll effect; add arrow to text-only buttons */
+document.querySelectorAll('.btn,.fbtn').forEach(btn=>{
+  const tn=[...btn.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
+  if(!tn)return;const txt=tn.textContent.trim();
+  const r=document.createElement('span');r.className='roll';r.dataset.t=txt;const i=document.createElement('span');i.textContent=txt;r.append(i);
+  tn.replaceWith(r);
+  if(btn.classList.contains('btn')&&!btn.querySelector('.circ')&&!btn.closest('.nav')){const a=document.createElement('span');a.className='bax';a.innerHTML='<svg class="ba"><use href="#ar"/></svg>';btn.append(a)}
+});
+/* v2 motion */
+const hd=document.querySelector('header'),tb=document.getElementById('top-btn');
+let sTick=false,lastS=-1,lastT=-1;const onScroll=()=>{if(sTick)return;sTick=true;requestAnimationFrame(()=>{sTick=false;const y=scrollY,s=y>40,tt=y>700;if(s!==lastS){hd.classList.toggle('scrolled',s);lastS=s}if(tt!==lastT){tb.classList.toggle('show',tt);lastT=tt}})};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+tb.onclick=()=>{scrollTo({top:0,behavior:'smooth'})};
+const mark=(sel,cls='',step=0)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(cls)el.classList.add(cls);if(step)el.style.setProperty('--d',(i%6)*step+'s')});
+mark('.eyebrow');mark('.pill','s');mark('.hist .center p');mark('.hist .after');mark('.clist li','l',.08);mark('.cgrid .card','',.12);mark('.ngrid a','',.1);mark('.ftop h2','l');mark('.ftop .acts','r');mark('.fmid>div','',.1);
+mark('.pinfo>*','r',.05);mark('.gal','l');mark('.desc');mark('.nut','s');mark('.flv h2');mark('.fgrid .fl','',.15);mark('.other h2');mark('.ogrid .card','',.12);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(()=>{el.classList.remove('rv','in','l','r','s');el.style.removeProperty('--d')},1600)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* tilt on product cards (pointer only) */
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  document.querySelectorAll('.card,.zoom,.main,.ngrid a,.fi').forEach(c=>{
+    const lift=c.matches('.card,.ngrid a')?'translateY(-6px) ':'',max=c.matches('.fi')?12:c.matches('.ngrid a')?8:6;
+    c.classList.add('tilt');
+    let raf=0,ev=null,rect=null;
+    c.addEventListener('pointerenter',()=>{rect=c.getBoundingClientRect();c.style.willChange='transform'});
+    c.addEventListener('pointermove',e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=rect||c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform=`${lift}perspective(1000px) rotateX(${(-y*max).toFixed(2)}deg) rotateY(${(x*max).toFixed(2)}deg)`;c.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');c.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%')})});
+    c.addEventListener('pointerleave',()=>{cancelAnimationFrame(raf);raf=0;rect=null;c.style.transform='';setTimeout(()=>{c.style.willChange=''},400)});
+  });
+  const ph=document.querySelector('.hero .ph');
+  let pTick=false;addEventListener('scroll',()=>{if(pTick||scrollY>900)return;pTick=true;requestAnimationFrame(()=>{pTick=false;ph.style.transform=`translate3d(0,${Math.min(scrollY,900)*.15}px,0)`})},{passive:true});
+}
+/* active nav link */
+const links=[...document.querySelectorAll('#menu a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+['holding','companies','products','values','news'].forEach(id=>so.observe(document.getElementById(id)));
+
+}
+</script>
+</body>
+</html>
