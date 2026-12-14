@@ -1,0 +1,55 @@
+<!--meta {"title":"Mahsulotlar katalogi — N’MEDOV","desc":"N’MEDOV mahsulotlar katalogi: qandolat, un va yog‘-moy mahsulotlari, brendlar va yangi mahsulotlar.","nav":"mahsulot"} -->
+<main>
+  <nav class="crumb wrap" aria-label="Yo‘l"><a href="index.html">Bosh sahifa</a><i>/</i><b>Mahsulotlar</b></nav>
+  <section class="khero wrap" id="qidiruv">
+    <div class="ptxt">
+      <p class="ey">MAHSULOTLAR KATALOGI</p>
+      <h1>Mahsulotni toping</h1>
+      <p class="lead">Qandolat, un va yog‘-moy mahsulotlarimizni toifa, brend yoki nomi bo‘yicha qidiring. To‘liq ro‘yxatni PDF katalogda ham ko‘rishingiz mumkin.</p>
+    </div>
+    <div class="ksearch">
+      <form class="search big" action="mahsulotlar.html" role="search"><input type="search" name="q" placeholder="Mahsulot nomi yoki artikuli" aria-label="Mahsulot qidirish" list="pnames"><button class="btn b-red no-ar" type="submit">Qidirish</button></form>
+      <datalist id="pnames"></datalist>
+      <a class="btn b-yel no-ar" href="#" id="pdf">PDF katalogni yuklab olish&nbsp;&nbsp;↓</a>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="toifalar">
+    <div class="shead"><div><p class="ey">TOIFALAR</p><h2>Mahsulot toifasini tanlang</h2></div><p class="meta" id="catMeta">3 toifa</p></div>
+    <div class="grid3 catg">
+      <a class="ccat tcard" href="mahsulotlar.html?t=qandolat"><img src="img/pg/cat-qandolat.webp" alt="" loading="lazy"><span class="cnt" data-cnt="qandolat"></span><span class="lab">Qandolat mahsulotlari</span>{{ARROW}}</a>
+      <a class="ccat tcard" href="mahsulotlar.html?t=un"><img src="img/pg/cat-un.webp" alt="" loading="lazy"><span class="cnt" data-cnt="un"></span><span class="lab">Un mahsulotlari</span>{{ARROW}}</a>
+      <a class="ccat tcard" href="mahsulotlar.html?t=yog"><img src="img/pg/cat-yog.webp" alt="" loading="lazy"><span class="cnt" data-cnt="yog"></span><span class="lab">Yog‘-moy mahsulotlari</span>{{ARROW}}</a>
+    </div>
+  </section>
+
+  <section class="band" id="brendlar">
+    {{WAVE_TOP}}
+    <div class="wrap">
+      <div class="bhead"><p>BRENDLAR</p><h2>Brendlarimiz</h2></div>
+      <div class="grid3 brandg" id="brandg"></div>
+    </div>
+    {{WAVE_BOT}}
+  </section>
+
+  <section class="wrap sec newp" id="yangi">
+    <div class="chead"><p>YANGILIKLAR</p><h2>Yangi mahsulotlar</h2></div>
+    <div class="grid3">
+      <a class="card nc" href="mahsulot.html"><img src="img/p/zavarushki.webp" alt="Shirin zavarushki yong‘oqli pasta" loading="lazy"><span class="pc-new big">YANGI</span><span class="lab">Yong‘oqli pasta</span>{{ARROW}}</a>
+      <a class="card nc" href="mahsulot.html"><img src="img/p/twobite.webp" alt="Two Bite shokoladli vafli" loading="lazy"><span class="lab">Shokoladli vafli</span>{{ARROW}}</a>
+      <a class="card nc" href="mahsulot.html"><img src="img/p/sahara.webp" alt="Sahara pechenye" loading="lazy"><span class="lab">Pechenye</span>{{ARROW}}</a>
+    </div>
+    <div class="center"><a class="btn b-yel" href="mahsulotlar.html?t=qandolat&amp;new=1">Barcha yangi mahsulotlar</a></div>
+  </section>
+</main>
+<script src="assets/products.js"></script>
+<script>
+{
+const P=NM_PRODUCTS,brands=[['Chococream','Shokoladli va yong‘oqli pastalar','chococream.html'],['Glory Food','Konfet va qandolat mahsulotlari','glory-food.html'],['Crafers','Vafli, pechenye, keks','crafers.html'],['Ardent Foods','Tez tayyorlanadigan lapsha, batonchiklar','ardent-foods.html'],['Finland Butter','Sariyog‘ va yog‘-moy mahsulotlari','finland-butter.html'],['Strobar','Shokoladli batonchiklar','mahsulot.html']];
+document.getElementById('brandg').innerHTML=brands.map(([n,d,h])=>`<a class="bcard tcard" href="${h}"><div class="bt"><b>${n}</b><span class="circ"><svg><use href="#ar"/></svg></span></div><p>${d}</p><span class="chip">${P.filter(p=>p.b===n).length} mahsulot</span></a>`).join('');
+document.querySelectorAll('[data-cnt]').forEach(el=>{const l=P.filter(p=>p.t===el.dataset.cnt);el.textContent=`${l.length} ta mahsulot · ${new Set(l.map(p=>p.b)).size} brend`});
+document.getElementById('catMeta').textContent=`3 toifa · ${P.length} mahsulot`;
+document.getElementById('pnames').innerHTML=P.map(p=>`<option value="${p.n}">`).join('');
+document.getElementById('pdf').addEventListener('click',e=>{e.preventDefault();nmSales({name:'PDF katalog',sub:'Katalogni email orqali yuboramiz',short:'PDF katalog',img:'img/pg/cat-qandolat.webp'})});
+}
+</script>

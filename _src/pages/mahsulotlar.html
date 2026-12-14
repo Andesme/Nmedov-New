@@ -1,0 +1,96 @@
+<!--meta {"title":"Mahsulotlar ro‘yxati — N’MEDOV","desc":"N’MEDOV mahsulotlari ro‘yxati: brend, qadoq hajmi va turi bo‘yicha filtrlar.","nav":"mahsulot"} -->
+<main>
+  <nav class="crumb wrap" aria-label="Yo‘l"><a href="index.html">Bosh sahifa</a><i>/</i><a href="katalog.html">Mahsulotlar</a><i>/</i><b id="crumbCat">Qandolat mahsulotlari</b></nav>
+  <section class="lhero wrap">
+    <div class="ptxt">
+      <p class="ey">TOIFA</p>
+      <h1 id="catTitle">Qandolat mahsulotlari</h1>
+      <p class="lead" id="catSub"></p>
+    </div>
+    <form class="search" id="lsearch" role="search"><input type="search" name="q" placeholder="Toifa ichida qidirish" aria-label="Toifa ichida qidirish"><button class="sbtn" type="submit" aria-label="Qidirish"><svg><use href="#ar"/></svg></button></form>
+  </section>
+  <div class="wrap">
+    <div class="tabs" id="subs" role="tablist"></div>
+    <button class="btn b-out no-ar ftoggle" type="button" id="ftoggle">Filtrlar</button>
+    <div class="lgrid">
+      <aside class="filters" id="filters" aria-label="Filtrlar">
+        <div class="fh"><b>Filtrlar</b><button type="button" class="s-x" id="fclose" aria-label="Yopish">✕</button></div>
+        <fieldset><legend>Brend</legend><div id="fBrand" class="checks"></div></fieldset>
+        <fieldset><legend>Qadoq hajmi</legend><div id="fSize" class="szs"></div></fieldset>
+        <fieldset><legend>Qadoq turi</legend><div id="fPack" class="checks"></div></fieldset>
+        <label class="switch"><input type="checkbox" id="fNew"><span class="tr"></span><span>Faqat yangi mahsulotlar</span></label>
+        <button class="btn b-red no-ar" type="button" id="fApply">Natijalarni ko‘rsatish</button>
+        <button class="lnk" type="button" id="fClear">Tozalash</button>
+      </aside>
+      <section class="results" aria-live="polite">
+        <div class="rbar"><div><b id="rCount">0 ta mahsulot</b><div class="actf" id="actf"></div></div>
+          <label class="sort">Saralash: <select id="sort"><option value="new">Avval yangilari</option><option value="az">Nomi bo‘yicha A–Z</option><option value="za">Nomi bo‘yicha Z–A</option><option value="w">Qadoq hajmi</option></select></label></div>
+        <div class="plist" id="plist"></div>
+        <p class="empty" id="empty" hidden>Bu filtrlar bo‘yicha mahsulot topilmadi. <button class="lnk" type="button" id="eClear">Filtrlarni tozalash</button></p>
+        <div class="more" id="more"><span id="shown"></span><button class="btn b-red no-ar" type="button" id="moreBtn">Yana ko‘rsatish</button><div class="pager" id="pager"></div></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="fscrim" id="fscrim"></div>
+<script src="assets/products.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),qs=new URLSearchParams(location.search);
+const t=NM_CATS[qs.get('t')]?qs.get('t'):'qandolat',C=NM_CATS[t],ALL=NM_PRODUCTS.filter(p=>p.t===t);
+const SIZES=[['50–100 g',0,100],['200–400 g',101,450],['600–900 g',451,950],['1 kg+',951,1e9]];
+const PER=9;
+const st={sub:'',brands:new Set(),size:'',packs:new Set(),nw:qs.get('new')==='1',q:qs.get('q')||'',sort:'new',page:1,count:PER};
+document.title=`${C.n} — N’MEDOV`;$('#catTitle').textContent=C.n;$('#crumbCat').textContent=C.n;
+$('#catSub').textContent=`${C.sub} — ${ALL.length} ta mahsulot`;
+$('#lsearch').q.value=st.q;$('#fNew').checked=st.nw;
+const cnt=f=>ALL.filter(f).length;
+$('#subs').innerHTML=[['','Barchasi',ALL.length],...C.subs.map(s=>[s,s,cnt(p=>p.s===s)])].map(([v,n,c])=>`<button type="button" role="tab" data-v="${v}" aria-selected="${v===''}">${n}<i>${c}</i></button>`).join('');
+const brands=[...new Set(ALL.map(p=>p.b))],packs=[...new Set(ALL.map(p=>p.p))];
+$('#fBrand').innerHTML=brands.map(b=>`<label><input type="checkbox" value="${b}"><span class="bx"></span>${b}<i>${cnt(p=>p.b===b)}</i></label>`).join('');
+$('#fPack').innerHTML=packs.map(b=>`<label><input type="checkbox" value="${b}"><span class="bx"></span>${b}<i>${cnt(p=>p.p===b)}</i></label>`).join('');
+$('#fSize').innerHTML=SIZES.map(([n])=>`<button type="button" data-v="${n}" aria-pressed="false">${n}</button>`).join('');
+const match=p=>(!st.sub||p.s===st.sub)&&(!st.brands.size||st.brands.has(p.b))&&(!st.packs.size||st.packs.has(p.p))&&(!st.nw||p.nw)&&(!st.size||(()=>{const z=SIZES.find(s=>s[0]===st.size);return p.g>=z[1]&&p.g<=z[2]})())&&(!st.q||(p.n+' '+p.b+' '+p.s).toLowerCase().includes(st.q.toLowerCase()));
+const sorters={new:(a,b)=>(b.nw||0)-(a.nw||0),az:(a,b)=>a.n.localeCompare(b.n),za:(a,b)=>b.n.localeCompare(a.n),w:(a,b)=>a.g-b.g};
+const render=(keep)=>{
+  const list=ALL.filter(match).sort(sorters[st.sort]);
+  const pages=Math.max(1,Math.ceil(list.length/PER));if(st.page>pages)st.page=pages;
+  const start=(st.page-1)*PER,shown=list.slice(start,start+st.count);
+  $('#rCount').textContent=`${list.length} ta mahsulot`;
+  const pl=$('#plist');pl.innerHTML=shown.map(nmCard).join('');
+  [...pl.children].forEach((c,i)=>{c.style.setProperty('--i',i);c.classList.add('pin')});
+  $('#empty').hidden=list.length>0;
+  $('#shown').textContent=list.length?`${Math.min(start+shown.length,list.length)} / ${list.length} ko‘rsatilmoqda`:'';
+  $('#moreBtn').hidden=start+st.count>=list.length;
+  $('#pager').innerHTML=pages>1?[...Array(pages)].map((_,i)=>`<button type="button" data-p="${i+1}" aria-current="${i+1===st.page}">${i+1}</button>`).join('')+`<button type="button" data-p="${Math.min(pages,st.page+1)}" aria-label="Keyingi sahifa"><svg><use href="#ar"/></svg></button>`:'';
+  const chips=[];if(st.sub)chips.push(['sub',st.sub]);st.brands.forEach(b=>chips.push(['brand',b]));if(st.size)chips.push(['size',st.size]);st.packs.forEach(b=>chips.push(['pack',b]));if(st.nw)chips.push(['nw','Yangi']);if(st.q)chips.push(['q','“'+st.q+'”']);
+  $('#actf').innerHTML=chips.map(([k,v])=>`<button type="button" data-k="${k}" data-v="${v}">${v} <span aria-hidden="true">✕</span></button>`).join('');
+  if(window.nmTilt)nmTilt(pl);
+};
+const reset=()=>{st.page=1;st.count=PER};
+$('#subs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sub=b.dataset.v;$('#subs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));reset();render()});
+$('#fBrand').addEventListener('change',e=>{e.target.checked?st.brands.add(e.target.value):st.brands.delete(e.target.value);reset();render()});
+$('#fPack').addEventListener('change',e=>{e.target.checked?st.packs.add(e.target.value):st.packs.delete(e.target.value);reset();render()});
+$('#fSize').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.size=st.size===b.dataset.v?'':b.dataset.v;$('#fSize').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===st.size));reset();render()});
+$('#fNew').addEventListener('change',e=>{st.nw=e.target.checked;reset();render()});
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
+$('#lsearch').addEventListener('submit',e=>{e.preventDefault();st.q=e.target.q.value.trim();reset();render()});
+$('#lsearch').q.addEventListener('input',e=>{if(!e.target.value){st.q='';reset();render()}});
+const clear=()=>{st.sub='';st.brands.clear();st.packs.clear();st.size='';st.nw=false;st.q='';$('#lsearch').q.value='';document.querySelectorAll('#filters input').forEach(i=>i.checked=false);$('#fSize').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));$('#subs').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-selected',i===0));reset();render()};
+$('#fClear').onclick=clear;$('#eClear').onclick=clear;
+$('#actf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;
+  if(k==='sub'){st.sub='';$('#subs').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-selected',i===0))}
+  if(k==='brand'){st.brands.delete(v);document.querySelector(`#fBrand input[value="${v}"]`).checked=false}
+  if(k==='pack'){st.packs.delete(v);document.querySelector(`#fPack input[value="${v}"]`).checked=false}
+  if(k==='size'){st.size='';$('#fSize').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false))}
+  if(k==='nw'){st.nw=false;$('#fNew').checked=false}
+  if(k==='q'){st.q='';$('#lsearch').q.value=''}
+  reset();render()});
+$('#moreBtn').onclick=()=>{st.count+=PER;render()};
+$('#pager').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.page=+b.dataset.p;st.count=PER;render();document.querySelector('.results').scrollIntoView({behavior:'smooth',block:'start'})});
+/* mobile filter sheet */
+const fl=$('#filters'),fs=$('#fscrim');const openF=o=>{fl.classList.toggle('open',o);fs.classList.toggle('on',o);document.documentElement.classList.toggle('lock',o)};
+$('#ftoggle').onclick=()=>openF(true);$('#fclose').onclick=()=>openF(false);fs.onclick=()=>openF(false);$('#fApply').onclick=()=>{openF(false);document.querySelector('.results').scrollIntoView({behavior:'smooth'})};
+render();
+}
+</script>

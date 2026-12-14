@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahsulotlar ro‘yxati — N’MEDOV</title>
+<meta name="description" content="N’MEDOV mahsulotlari ro‘yxati: brend, qadoq hajmi va turi bo‘yicha filtrlar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="mahsulotlar" data-nav="mahsulot">
+<svg width="0" height="0" style="position:absolute"><symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<header>
+  <nav class="nav" aria-label="Asosiy menyu">
+    <a class="logo" href="index.html" aria-label="N’MEDOV bosh sahifa"><img src="img/logo.png" alt="N’MEDOV — Better Idea. Better World."></a>
+    <ul id="menu">
+      <li data-m="holding"><a href="holding.html"><span class="roll" data-t="Holding haqida"><span>Holding haqida</span></span></a></li>
+      <li data-m="ishlab"><a href="ishlab-chiqarish.html"><span class="roll" data-t="Ishlab chiqarish"><span>Ishlab chiqarish</span></span></a></li>
+      <li data-m="mahsulot"><a href="katalog.html" class="on"><span class="roll" data-t="Mahsulotlar"><span>Mahsulotlar</span></span></a></li>
+      <li data-m="sertifikat"><a href="sertifikatlar.html"><span class="roll" data-t="Sertifikatlar"><span>Sertifikatlar</span></span></a></li>
+      <li data-m="karyera"><a href="karyera.html"><span class="roll" data-t="Karyera"><span>Karyera</span></span></a></li>
+      <li data-m="kontakt"><a href="#contact"><span class="roll" data-t="Kontaktlar"><span>Kontaktlar</span></span></a></li>
+    </ul>
+    <a class="btn b-red" href="#contact">Bog‘lanish</a>
+    <button class="lang" type="button" id="lang" title="Til (hozircha faqat o‘zbekcha)">RU</button>
+    <button class="burger" type="button" id="burger" aria-label="Menyu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  </nav>
+  <div class="mega" id="mega" aria-hidden="true"><div class="mega-in" id="megaIn"></div></div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<main>
+  <nav class="crumb wrap" aria-label="Yo‘l"><a href="index.html">Bosh sahifa</a><i>/</i><a href="katalog.html">Mahsulotlar</a><i>/</i><b id="crumbCat">Qandolat mahsulotlari</b></nav>
+  <section class="lhero wrap">
+    <div class="ptxt">
+      <p class="ey">TOIFA</p>
+      <h1 id="catTitle">Qandolat mahsulotlari</h1>
+      <p class="lead" id="catSub"></p>
+    </div>
+    <form class="search" id="lsearch" role="search"><input type="search" name="q" placeholder="Toifa ichida qidirish" aria-label="Toifa ichida qidirish"><button class="sbtn" type="submit" aria-label="Qidirish"><svg><use href="#ar"/></svg></button></form>
+  </section>
+  <div class="wrap">
+    <div class="tabs" id="subs" role="tablist"></div>
+    <button class="btn b-out no-ar ftoggle" type="button" id="ftoggle">Filtrlar</button>
+    <div class="lgrid">
+      <aside class="filters" id="filters" aria-label="Filtrlar">
+        <div class="fh"><b>Filtrlar</b><button type="button" class="s-x" id="fclose" aria-label="Yopish">✕</button></div>
+        <fieldset><legend>Brend</legend><div id="fBrand" class="checks"></div></fieldset>
+        <fieldset><legend>Qadoq hajmi</legend><div id="fSize" class="szs"></div></fieldset>
+        <fieldset><legend>Qadoq turi</legend><div id="fPack" class="checks"></div></fieldset>
+        <label class="switch"><input type="checkbox" id="fNew"><span class="tr"></span><span>Faqat yangi mahsulotlar</span></label>
+        <button class="btn b-red no-ar" type="button" id="fApply">Natijalarni ko‘rsatish</button>
+        <button class="lnk" type="button" id="fClear">Tozalash</button>
+      </aside>
+      <section class="results" aria-live="polite">
+        <div class="rbar"><div><b id="rCount">0 ta mahsulot</b><div class="actf" id="actf"></div></div>
+          <label class="sort">Saralash: <select id="sort"><option value="new">Avval yangilari</option><option value="az">Nomi bo‘yicha A–Z</option><option value="za">Nomi bo‘yicha Z–A</option><option value="w">Qadoq hajmi</option></select></label></div>
+        <div class="plist" id="plist"></div>
+        <p class="empty" id="empty" hidden>Bu filtrlar bo‘yicha mahsulot topilmadi. <button class="lnk" type="button" id="eClear">Filtrlarni tozalash</button></p>
+        <div class="more" id="more"><span id="shown"></span><button class="btn b-red no-ar" type="button" id="moreBtn">Yana ko‘rsatish</button><div class="pager" id="pager"></div></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div class="fscrim" id="fscrim"></div>
+<script src="assets/products.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),qs=new URLSearchParams(location.search);
+const t=NM_CATS[qs.get('t')]?qs.get('t'):'qandolat',C=NM_CATS[t],ALL=NM_PRODUCTS.filter(p=>p.t===t);
+const SIZES=[['50–100 g',0,100],['200–400 g',101,450],['600–900 g',451,950],['1 kg+',951,1e9]];
+const PER=9;
+const st={sub:'',brands:new Set(),size:'',packs:new Set(),nw:qs.get('new')==='1',q:qs.get('q')||'',sort:'new',page:1,count:PER};
+document.title=`${C.n} — N’MEDOV`;$('#catTitle').textContent=C.n;$('#crumbCat').textContent=C.n;
+$('#catSub').textContent=`${C.sub} — ${ALL.length} ta mahsulot`;
+$('#lsearch').q.value=st.q;$('#fNew').checked=st.nw;
+const cnt=f=>ALL.filter(f).length;
+$('#subs').innerHTML=[['','Barchasi',ALL.length],...C.subs.map(s=>[s,s,cnt(p=>p.s===s)])].map(([v,n,c])=>`<button type="button" role="tab" data-v="${v}" aria-selected="${v===''}">${n}<i>${c}</i></button>`).join('');
+const brands=[...new Set(ALL.map(p=>p.b))],packs=[...new Set(ALL.map(p=>p.p))];
+$('#fBrand').innerHTML=brands.map(b=>`<label><input type="checkbox" value="${b}"><span class="bx"></span>${b}<i>${cnt(p=>p.b===b)}</i></label>`).join('');
+$('#fPack').innerHTML=packs.map(b=>`<label><input type="checkbox" value="${b}"><span class="bx"></span>${b}<i>${cnt(p=>p.p===b)}</i></label>`).join('');
+$('#fSize').innerHTML=SIZES.map(([n])=>`<button type="button" data-v="${n}" aria-pressed="false">${n}</button>`).join('');
+const match=p=>(!st.sub||p.s===st.sub)&&(!st.brands.size||st.brands.has(p.b))&&(!st.packs.size||st.packs.has(p.p))&&(!st.nw||p.nw)&&(!st.size||(()=>{const z=SIZES.find(s=>s[0]===st.size);return p.g>=z[1]&&p.g<=z[2]})())&&(!st.q||(p.n+' '+p.b+' '+p.s).toLowerCase().includes(st.q.toLowerCase()));
+const sorters={new:(a,b)=>(b.nw||0)-(a.nw||0),az:(a,b)=>a.n.localeCompare(b.n),za:(a,b)=>b.n.localeCompare(a.n),w:(a,b)=>a.g-b.g};
+const render=(keep)=>{
+  const list=ALL.filter(match).sort(sorters[st.sort]);
+  const pages=Math.max(1,Math.ceil(list.length/PER));if(st.page>pages)st.page=pages;
+  const start=(st.page-1)*PER,shown=list.slice(start,start+st.count);
+  $('#rCount').textContent=`${list.length} ta mahsulot`;
+  const pl=$('#plist');pl.innerHTML=shown.map(nmCard).join('');
+  [...pl.children].forEach((c,i)=>{c.style.setProperty('--i',i);c.classList.add('pin')});
+  $('#empty').hidden=list.length>0;
+  $('#shown').textContent=list.length?`${Math.min(start+shown.length,list.length)} / ${list.length} ko‘rsatilmoqda`:'';
+  $('#moreBtn').hidden=start+st.count>=list.length;
+  $('#pager').innerHTML=pages>1?[...Array(pages)].map((_,i)=>`<button type="button" data-p="${i+1}" aria-current="${i+1===st.page}">${i+1}</button>`).join('')+`<button type="button" data-p="${Math.min(pages,st.page+1)}" aria-label="Keyingi sahifa"><svg><use href="#ar"/></svg></button>`:'';
+  const chips=[];if(st.sub)chips.push(['sub',st.sub]);st.brands.forEach(b=>chips.push(['brand',b]));if(st.size)chips.push(['size',st.size]);st.packs.forEach(b=>chips.push(['pack',b]));if(st.nw)chips.push(['nw','Yangi']);if(st.q)chips.push(['q','“'+st.q+'”']);
+  $('#actf').innerHTML=chips.map(([k,v])=>`<button type="button" data-k="${k}" data-v="${v}">${v} <span aria-hidden="true">✕</span></button>`).join('');
+  if(window.nmTilt)nmTilt(pl);
+};
+const reset=()=>{st.page=1;st.count=PER};
+$('#subs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sub=b.dataset.v;$('#subs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));reset();render()});
+$('#fBrand').addEventListener('change',e=>{e.target.checked?st.brands.add(e.target.value):st.brands.delete(e.target.value);reset();render()});
+$('#fPack').addEventListener('change',e=>{e.target.checked?st.packs.add(e.target.value):st.packs.delete(e.target.value);reset();render()});
+$('#fSize').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.size=st.size===b.dataset.v?'':b.dataset.v;$('#fSize').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===st.size));reset();render()});
+$('#fNew').addEventListener('change',e=>{st.nw=e.target.checked;reset();render()});
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
+$('#lsearch').addEventListener('submit',e=>{e.preventDefault();st.q=e.target.q.value.trim();reset();render()});
+$('#lsearch').q.addEventListener('input',e=>{if(!e.target.value){st.q='';reset();render()}});
+const clear=()=>{st.sub='';st.brands.clear();st.packs.clear();st.size='';st.nw=false;st.q='';$('#lsearch').q.value='';document.querySelectorAll('#filters input').forEach(i=>i.checked=false);$('#fSize').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));$('#subs').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-selected',i===0));reset();render()};
+$('#fClear').onclick=clear;$('#eClear').onclick=clear;
+$('#actf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;
+  if(k==='sub'){st.sub='';$('#subs').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-selected',i===0))}
+  if(k==='brand'){st.brands.delete(v);document.querySelector(`#fBrand input[value="${v}"]`).checked=false}
+  if(k==='pack'){st.packs.delete(v);document.querySelector(`#fPack input[value="${v}"]`).checked=false}
+  if(k==='size'){st.size='';$('#fSize').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false))}
+  if(k==='nw'){st.nw=false;$('#fNew').checked=false}
+  if(k==='q'){st.q='';$('#lsearch').q.value=''}
+  reset();render()});
+$('#moreBtn').onclick=()=>{st.count+=PER;render()};
+$('#pager').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.page=+b.dataset.p;st.count=PER;render();document.querySelector('.results').scrollIntoView({behavior:'smooth',block:'start'})});
+/* mobile filter sheet */
+const fl=$('#filters'),fs=$('#fscrim');const openF=o=>{fl.classList.toggle('open',o);fs.classList.toggle('on',o);document.documentElement.classList.toggle('lock',o)};
+$('#ftoggle').onclick=()=>openF(true);$('#fclose').onclick=()=>openF(false);fs.onclick=()=>openF(false);$('#fApply').onclick=()=>{openF(false);document.querySelector('.results').scrollIntoView({behavior:'smooth'})};
+render();
+}
+</script>
+
+<dialog class="sales" id="sales" aria-labelledby="salesTitle">
+  <div class="s-form">
+    <aside class="s-side">
+      <p class="s-ey">SOTUV BO‘LIMI</p>
+      <h3>Ulgurji xarid va hamkorlik bo‘yicha bog‘laning</h3>
+      <div class="s-prod" id="sProd"><img id="sProdImg" src="img/p/strobar.webp" alt=""><div><b id="sProdName">Strobar shokoladli batonchik</b><span id="sProdSub">Yer yong‘oqli · 600 g</span></div></div>
+      <dl>
+        <div><dt>Telefon</dt><dd><a href="tel:+998712280088">+998 71 228 00 88</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:sales@nmedov.uz">sales@nmedov.uz</a></dd></div>
+        <div><dt>Ish vaqti</dt><dd>Du–Ju, 09:00–18:00</dd></div>
+      </dl>
+      <a class="btn b-wht" href="https://t.me/" target="_blank" rel="noopener">Telegram orqali yozish</a>
+    </aside>
+    <form class="s-main" id="salesForm" novalidate>
+      <div class="s-head"><div><h3 id="salesTitle">So‘rov qoldiring</h3><p>Mutaxassis 1 ish kuni ichida qo‘ng‘iroq qiladi</p></div><button type="button" class="s-x" data-close aria-label="Yopish">✕</button></div>
+      <div class="s-row">
+        <label class="fld"><span>Ismingiz <i>*</i></span><input name="name" required autocomplete="name" placeholder="Ism va familiya"></label>
+        <label class="fld"><span>Telefon <i>*</i></span><input name="phone" required type="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+      </div>
+      <div class="s-row">
+        <label class="fld"><span>Kompaniya</span><input name="company" autocomplete="organization" placeholder="Kompaniya nomi (ixtiyoriy)"></label>
+        <label class="fld"><span>Shahar / viloyat</span><select name="city"><option>Toshkent</option><option>Toshkent viloyati</option><option>Samarqand</option><option>Buxoro</option><option>Farg‘ona</option><option>Andijon</option><option>Namangan</option><option>Qashqadaryo</option><option>Surxondaryo</option><option>Xorazm</option><option>Navoiy</option><option>Jizzax</option><option>Sirdaryo</option><option>Qoraqalpog‘iston</option><option>Boshqa davlat</option></select></label>
+      </div>
+      <div class="fld"><span>Murojaat turi</span><div class="seg" role="radiogroup"><label><input type="radio" name="type" value="Ulgurji xarid" checked><b>Ulgurji xarid</b></label><label><input type="radio" name="type" value="Distribyutorlik"><b>Distribyutorlik</b></label><label><input type="radio" name="type" value="Eksport"><b>Eksport</b></label><label><input type="radio" name="type" value="Boshqa"><b>Boshqa</b></label></div></div>
+      <label class="fld"><span>Xabar</span><textarea name="msg" rows="3" placeholder="Kerakli hajm, qadoq va yetkazib berish manzili..."></textarea></label>
+      <label class="agree"><input type="checkbox" name="ok" checked required><span>Shaxsiy ma’lumotlarimni qayta ishlashga roziman</span></label>
+      <button class="btn b-red s-send" type="submit">So‘rov yuborish</button>
+    </form>
+  </div>
+  <div class="s-done" hidden>
+    <button type="button" class="s-x" data-close aria-label="Yopish">✕</button>
+    <div class="s-ok"><span>✓</span></div>
+    <h3>So‘rovingiz qabul qilindi!</h3>
+    <p>Rahmat! Sotuv bo‘limi mutaxassisi 1 ish kuni ichida <b id="sPhone">+998 90 123 45 67</b> raqamiga qo‘ng‘iroq qiladi.</p>
+    <div class="s-ref"><div><span>Murojaat raqami</span><b id="sRef">#NM-24817</b></div><div><span>Mahsulot</span><b id="sWhat">Strobar · 600 g</b></div></div>
+    <div class="s-acts"><a class="btn b-red no-ar" href="katalog.html">Mahsulotlarga qaytish</a><button type="button" class="btn b-out no-ar" data-close>Yopish</button></div>
+  </div>
+</dialog>
+
+<footer id="contact">
+  <div class="fin">
+    <div class="ftop">
+      <h2>Hamkorlik qilamizmi?</h2>
+      <div class="acts">
+        <a class="btn b-w" href="#contact" data-sales>Biz bilan bog‘lanish <span class="circ"><svg><use href="#ar"/></svg></span></a>
+        <a class="btn b-yel" href="ishlab-chiqarish.html#ekskursiya">Ekskursiyaga yozilish</a>
+      </div>
+    </div>
+    <div class="fmid">
+      <div>
+        <img src="img/logo-white.jpg" alt="N’MEDOV" width="196" height="56">
+        <a class="tel" href="tel:+998712280088">+998 71 228 00 88</a>
+        <address>Toshkent, Olmazor tumani,<br>Bayroqtol ko‘chasi, 50</address>
+      </div>
+      <div><h5>Mahsulotlar</h5><ul><li><a href="katalog.html">Mahsulotlar katalogi</a></li><li><a href="mahsulotlar.html?t=qandolat">Qandolat mahsulotlari</a></li><li><a href="mahsulotlar.html?t=un">Un mahsulotlari</a></li><li><a href="mahsulotlar.html?t=yog">Yog‘-moy mahsulotlari</a></li></ul></div>
+      <div><h5>Kompaniya</h5><ul><li><a href="holding.html">Holding haqida</a></li><li><a href="#contact" data-sales>Hamkorlik</a></li><li><a href="index.html#news">Yangiliklar</a></li><li><a href="karyera.html#vakansiyalar">Bo‘sh ish o‘rinlari</a></li></ul></div>
+      <div><h5>Ijtimoiy tarmoqlar</h5><ul><li><a href="https://www.instagram.com/nmedovuz/">Instagram</a></li><li><a href="https://www.facebook.com/nmedovuz/">Facebook</a></li><li><a href="https://www.youtube.com/channel/UChKSnDLYIRSKgNK4mKlQKQg">YouTube</a></li><li><a href="https://uz.linkedin.com/company/n-medov">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2012–2026 N’MEDOV</span><a href="#top" data-top>Sahifa boshiga</a></div>
+    <div class="brands"><a href="ardent-foods.html">Ardent Foods</a><a href="finland-butter.html">Finland Butter</a><a href="crafers.html">Crafers</a><a href="nmedical.html">N’Medical</a><a href="chococream.html">Chococream</a><a href="glory-food.html">Glory Food</a></div>
+  </div>
+</footer>
+<button id="top-btn" type="button" aria-label="Sahifa boshiga"><svg><use href="#ar"/></svg></button>
+<script src="assets/site.js"></script>
+</body>
+</html>

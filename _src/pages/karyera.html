@@ -1,0 +1,96 @@
+<!--meta {"title":"Karyera — N’MEDOV","desc":"N’MEDOV’da ishlash: ochiq vakansiyalar, afzalliklar, tanlov bosqichlari va rezyume yuborish.","nav":"karyera"} -->
+<main>
+  <nav class="crumb wrap" aria-label="Yo‘l"><a href="index.html">Bosh sahifa</a><i>/</i><b>Karyera</b></nav>
+  <section class="phero wrap">
+    <div class="ptxt">
+      <p class="ey">KARYERA</p>
+      <h1>Shirin ishlar birga qilinadi</h1>
+      <p class="lead">N’MEDOV jamoasida 1 500 dan ortiq mutaxassis ishlaydi. Ishlab chiqarish, logistika, savdo va ofis yo‘nalishlarida o‘sish imkoniyatlari.</p>
+      <div class="acts"><a class="btn b-red no-ar" href="#vakansiyalar">Ochiq vakansiyalar&nbsp;&nbsp;↓</a><a class="btn b-out no-ar" href="#rezyume">Rezyume yuborish</a></div>
+    </div>
+    <div class="pimg zoom"><img src="img/values.jpg" alt="N’MEDOV xodimi ishlab chiqarishda"></div>
+  </section>
+
+  <section class="wrap sec" id="afzalliklar">
+    <div class="shead"><div><p class="ey">AFZALLIKLAR</p><h2>Nega aynan biz?</h2></div></div>
+    <div class="grid4 perks">
+      <div class="perk red tcard"><i>💰</i><h3>Barqaror maosh</h3><p>O‘z vaqtida to‘lanadigan maosh va yillik bonuslar</p></div>
+      <div class="perk yel tcard"><i>🎓</i><h3>O‘qish va o‘sish</h3><p>Ichki akademiya, xorijiy stajirovkalar va mentorlik</p></div>
+      <div class="perk tcard"><i>🍽</i><h3>Ijtimoiy paket</h3><p>Bepul tushlik, transport va tibbiy sug‘urta</p></div>
+      <div class="perk tcard"><i>🏆</i><h3>Jamoa hayoti</h3><p>Forumlar, ko‘rgazmalar, marafonlar va sport</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="vakansiyalar">
+    <div class="shead"><div><p class="ey">VAKANSIYALAR</p><h2>Ochiq vakansiyalar</h2></div>
+      <form class="search" id="vsearch" role="search"><input type="search" name="q" placeholder="Lavozim nomi" aria-label="Lavozim qidirish"><button class="sbtn" type="submit" aria-label="Qidirish"><svg><use href="#ar"/></svg></button></form></div>
+    <div class="fbar">
+      <label class="dd"><span>Kompaniya:</span><select id="vCo"><option value="">Barchasi</option></select></label>
+      <label class="dd"><span>Shahar:</span><select id="vCity"><option value="">Barchasi</option></select></label>
+      <div class="pills" id="vDir"></div>
+    </div>
+    <div class="vrows" id="vrows"></div>
+    <div class="more"><span id="vShown"></span><button class="btn b-yel no-ar" type="button" id="vMore">Barcha vakansiyalar</button></div>
+  </section>
+
+  <section class="band" id="bosqichlar">
+    {{WAVE_TOP}}
+    <div class="wrap">
+      <div class="bhead"><p>TANLOV BOSQICHLARI</p><h2>Ishga qanday kiriladi?</h2></div>
+      <ol class="grid4 steps">
+        <li><div class="st"><i>01</i><span>1 daqiqa</span></div><h3>Ariza</h3><p>Vakansiyani tanlab, onlayn ariza va rezyume yuborasiz</p></li>
+        <li><div class="st"><i>02</i><span>2–3 kun</span></div><h3>Suhbat</h3><p>HR mutaxassisi telefon orqali bog‘lanadi</p></li>
+        <li><div class="st"><i>03</i><span>1 hafta</span></div><h3>Uchrashuv</h3><p>Bo‘lim rahbari bilan suhbat va amaliy topshiriq</p></li>
+        <li><div class="st"><i>04</i><span>Tayyor!</span></div><h3>Taklif</h3><p>Ish taklifi va birinchi ish kuni rejasi</p></li>
+      </ol>
+    </div>
+    {{WAVE_BOT}}
+  </section>
+
+  <section class="wrap sec after-band" id="rezyume">
+    <div class="cv">
+      <div class="cvt"><p class="ey">REZYUME</p><h2>Mos vakansiya topmadingizmi?</h2><p class="lead">Rezyumengizni qoldiring — yangi o‘rin ochilganda birinchi bo‘lib sizga xabar beramiz.</p></div>
+      <form class="cvf" id="cvf" novalidate>
+        <div class="s-row"><label class="fld"><input name="name" required placeholder="Ism va familiya" aria-label="Ism va familiya" autocomplete="name"></label><label class="fld"><input name="phone" type="tel" required placeholder="+998 __ ___ __ __" aria-label="Telefon" autocomplete="tel"></label></div>
+        <label class="fld"><select name="dir" aria-label="Yo‘nalish"><option>Yo‘nalish: Ishlab chiqarish</option><option>Yo‘nalish: Savdo</option><option>Yo‘nalish: Logistika</option><option>Yo‘nalish: Ofis</option></select></label>
+        <label class="file"><input type="file" name="cv" accept=".pdf,.doc,.docx"><b>📎&nbsp;&nbsp;Rezyume faylini yuklang</b><span id="fname">PDF yoki DOCX, 5 MB gacha</span></label>
+        <button class="btn b-red no-ar" type="submit">Rezyume yuborish</button>
+        <p class="tok" hidden>Rahmat! Rezyumengiz qabul qilindi, HR bo‘limi siz bilan bog‘lanadi.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<script>
+{
+const V=[
+ ['Texnolog (qandolat ishlab chiqarish)','Chococream','Toshkent','To‘liq stavka','8–12 mln so‘m','Ishlab chiqarish',1],
+ ['Sifat nazorati laboranti','Glory Food','Toshkent','Smenali','6–8 mln so‘m','Ishlab chiqarish',0],
+ ['Hududiy savdo menejeri','N’MEDOV','Samarqand','To‘liq stavka','10–15 mln so‘m','Savdo',1],
+ ['Liniya operatori','Crafers','Chirchiq','Smenali','5–7 mln so‘m','Ishlab chiqarish',0],
+ ['Logist (eksport)','Ardent Foods','Toshkent','To‘liq stavka','9–13 mln so‘m','Logistika',0],
+ ['Elektr muhandisi','Finland Butter','Yangiyo‘l','To‘liq stavka','Kelishiladi','Ishlab chiqarish',0],
+ ['Merchandayzer','N’MEDOV','Toshkent','To‘liq stavka','4–6 mln so‘m','Savdo',0],
+ ['Ombor mudiri','Chococream','Toshkent','To‘liq stavka','8–10 mln so‘m','Logistika',0],
+ ['Buxgalter','N’MEDOV','Toshkent','To‘liq stavka','9–12 mln so‘m','Ofis',0],
+ ['HR mutaxassisi','N’MEDOV','Toshkent','To‘liq stavka','7–9 mln so‘m','Ofis',0],
+ ['Qadoqlash operatori','Glory Food','Toshkent','Smenali','4–6 mln so‘m','Ishlab chiqarish',0],
+ ['Eksport menejeri','Crafers','Chirchiq','To‘liq stavka','12–16 mln so‘m','Savdo',1]
+];
+const $=s=>document.querySelector(s),st={q:'',co:'',city:'',dir:'',n:6};
+const opts=(el,arr)=>el.insertAdjacentHTML('beforeend',[...new Set(arr)].map(v=>`<option>${v}</option>`).join(''));
+opts($('#vCo'),V.map(v=>v[1]));opts($('#vCity'),V.map(v=>v[2]));
+$('#vDir').innerHTML=['','Ishlab chiqarish','Savdo','Logistika','Ofis'].map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===''}">${c||'Barchasi'}<i>${c?V.filter(v=>v[5]===c).length:V.length}</i></button>`).join('');
+const render=()=>{const l=V.filter(v=>(!st.co||v[1]===st.co)&&(!st.city||v[2]===st.city)&&(!st.dir||v[5]===st.dir)&&(!st.q||v[0].toLowerCase().includes(st.q.toLowerCase())));
+  $('#vrows').innerHTML=l.slice(0,st.n).map(v=>`<a class="vac" href="#rezyume" data-v="${v[0]}"><div class="vt"><h3>${v[0]}${v[6]?' <em>Shoshilinch</em>':''}</h3><div class="tags"><span>${v[1]}</span><span>📍 ${v[2]}</span><span>${v[3]}</span></div></div><div class="vs"><small>Maosh</small><b>${v[4]}</b></div><span class="circ"><svg><use href="#ar"/></svg></span></a>`).join('')||'<p class="empty">Bu filtrlar bo‘yicha vakansiya topilmadi.</p>';
+  $('#vShown').textContent=`${Math.min(st.n,l.length)} / ${l.length} vakansiya ko‘rsatilmoqda`;$('#vMore').hidden=st.n>=l.length};
+$('#vCo').onchange=e=>{st.co=e.target.value;st.n=6;render()};$('#vCity').onchange=e=>{st.city=e.target.value;st.n=6;render()};
+$('#vDir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.dir=b.dataset.v;st.n=6;$('#vDir').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#vsearch').addEventListener('submit',e=>{e.preventDefault();st.q=e.target.q.value.trim();st.n=6;render()});
+$('#vsearch').q.addEventListener('input',e=>{st.q=e.target.value.trim();st.n=6;render()});
+$('#vMore').onclick=()=>{st.n=99;render()};
+$('#vrows').addEventListener('click',e=>{const a=e.target.closest('.vac');if(!a)return;const s=$('#cvf select');const v=V.find(x=>x[0]===a.dataset.v);if(v)s.value='Yo‘nalish: '+v[5];$('#cvf').dataset.job=a.dataset.v});
+const f=$('#cvf');f.cv.addEventListener('change',()=>{$('#fname').textContent=f.cv.files[0]?f.cv.files[0].name:'PDF yoki DOCX, 5 MB gacha'});
+f.addEventListener('submit',e=>{e.preventDefault();let ok=true;[['name',v=>v.trim().length>1],['phone',v=>v.replace(/\D/g,'').length>=9]].forEach(([n,t])=>{const bad=!t(f[n].value);f[n].closest('.fld').classList.toggle('bad',bad);if(bad&&ok){f[n].focus();ok=false}});if(!ok)return;f.querySelector('.tok').hidden=false;f.reset();$('#fname').textContent='PDF yoki DOCX, 5 MB gacha'});
+render();
+}
+</script>

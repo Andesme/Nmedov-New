@@ -1,0 +1,93 @@
+<!--meta {"title":"Sertifikatlar — N’MEDOV","desc":"N’MEDOV kompaniyalari va ishlab chiqarish maydonlarining amaldagi sertifikatlari reyestri.","nav":"sertifikat"} -->
+<main>
+  <nav class="crumb wrap" aria-label="Yo‘l"><a href="index.html">Bosh sahifa</a><i>/</i><b>Sertifikatlar</b></nav>
+  <section class="shero wrap">
+    <div class="ptxt">
+      <p class="ey">SERTIFIKATLAR</p>
+      <h1>Sertifikatlar va hujjatlar reyestri</h1>
+      <p class="lead">Holding kompaniyalari va ishlab chiqarish maydonlarining amaldagi sertifikatlari. Har bir hujjatni PDF ko‘rinishida yuklab olish yoki ingliz tilidagi tarjimasini so‘rash mumkin.</p>
+    </div>
+    <div class="stds grid2">
+      <a class="std" href="#hujjat" data-doc="0"><i>✓</i><b>ISO 22000</b><span>Oziq-ovqat xavfsizligi</span></a>
+      <a class="std" href="#reyestr" data-cat="Xavfsizlik"><i>✓</i><b>HACCP</b><span>Xavf nazorati</span></a>
+      <a class="std" href="#reyestr" data-cat="Halol"><i>✓</i><b>Halol</b><span>O‘zbekiston Musulmonlari idorasi</span></a>
+      <a class="std" href="#reyestr" data-cat="Sifat"><i>✓</i><b>ISO 9001</b><span>Sifat menejmenti</span></a>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="reyestr">
+    <div class="shead"><div><p class="ey">REYESTR</p><h2>Amaldagi hujjatlar</h2></div>
+      <form class="search" id="dsearch" role="search"><input type="search" name="q" placeholder="Hujjat nomi yoki raqami" aria-label="Hujjat qidirish"><button class="sbtn" type="submit" aria-label="Qidirish"><svg><use href="#ar"/></svg></button></form></div>
+    <div class="fbar">
+      <label class="dd"><span>Kompaniya:</span><select id="dCo"><option value="">Barchasi</option></select></label>
+      <label class="dd"><span>Maydon:</span><select id="dSite"><option value="">Barchasi</option></select></label>
+      <div class="pills" id="dCat"></div>
+    </div>
+    <div class="reg" role="table" aria-label="Sertifikatlar reyestri">
+      <div class="rh" role="row"><span role="columnheader">HUJJAT</span><span role="columnheader">RAQAMI</span><span role="columnheader">KOMPANIYA / MAYDON</span><span role="columnheader">BERUVCHI</span><span role="columnheader">AMAL QILADI</span><span role="columnheader">HOLAT</span><span></span></div>
+      <div id="rows"></div>
+    </div>
+    <div class="more"><span id="dShown"></span><button class="btn b-yel no-ar" type="button" id="dMore">Yana ko‘rsatish</button></div>
+  </section>
+
+  <section class="band cert" id="hujjat">
+    {{WAVE_TOP}}
+    <div class="wrap">
+      <div class="bhead"><p>SERTIFIKAT MA’LUMOTLARI</p><h2 id="cTitle">ISO 22000:2018</h2></div>
+      <div class="ccard">
+        <div class="cdoc" aria-hidden="true"><small>CERTIFICATE</small><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><span class="seal">✓</span></div>
+        <div class="cinfo">
+          <h3 id="cName">Oziq-ovqat xavfsizligi menejmenti tizimi</h3>
+          <dl id="cDl"></dl>
+          <div class="acts"><a class="btn b-red no-ar" href="#" id="cPdf">PDF yuklab olish&nbsp;&nbsp;↓</a><a class="btn b-out no-ar" href="#tarjima">Tarjima so‘rash (EN)</a></div>
+        </div>
+      </div>
+    </div>
+    {{WAVE_BOT}}
+  </section>
+
+  <section class="wrap sec after-band" id="tarjima">
+    <div class="cta-box soft">
+      <div><h2>Hujjatning ingliz tilidagi nusxasi kerakmi?</h2><p>Importyor va hamkorlar uchun tasdiqlangan tarjimani 3 ish kunida yuboramiz.</p></div>
+      <form class="tform" id="tform"><input type="email" required placeholder="Email manzilingiz" aria-label="Email manzilingiz"><button class="btn b-red no-ar" type="submit">So‘rov yuborish</button><p class="tok" hidden>Rahmat! Tarjimani 3 ish kunida emailingizga yuboramiz.</p></form>
+    </div>
+  </section>
+</main>
+<script>
+{
+const D=[
+ ['ISO 22000:2018 oziq-ovqat xavfsizligi menejmenti','UZ-22000-0417','Chococream','Olmazor','SGS','12.2027',1,'Xavfsizlik','Oziq-ovqat xavfsizligi menejmenti tizimi','SGS Uzbekistan','Shokoladli va yong‘oqli pastalar ishlab chiqarish va qadoqlash','14.12.2024 — 13.12.2027'],
+ ['HACCP tizimi sertifikati','HC-2024-118','Glory Food','Olmazor','Bureau Veritas','06.2027',1,'Xavfsizlik','Xavf tahlili va nazorat nuqtalari tizimi','Bureau Veritas','Konfet, pankeyk va qandolat mahsulotlari ishlab chiqarish','20.06.2024 — 19.06.2027'],
+ ['Halol sertifikati','HL-0932','Crafers','Chirchiq','O‘zMI Halol','03.2027',1,'Halol','Halol standartiga muvofiqlik','O‘zbekiston Musulmonlari idorasi Halol markazi','Vafli, pechenye va shokoladli mahsulotlar','01.03.2025 — 28.02.2027'],
+ ['ISO 9001:2015 sifat menejmenti','QMS-5521','N’MEDOV holdingi','Toshkent','TÜV SÜD','09.2026',1,'Sifat','Sifat menejmenti tizimi','TÜV SÜD','Holding boshqaruvi va markaziy xizmatlar','15.09.2023 — 14.09.2026'],
+ ['Eksport muvofiqlik sertifikati (EAC)','EAЭС-RU-1122','Ardent Foods','Sirdaryo','EAC','01.2027',1,'Eksport','Yevroosiyo iqtisodiy ittifoqi muvofiqlik sertifikati','EAC organi','Tez tayyorlanadigan lapsha mahsulotlari','10.01.2024 — 09.01.2027'],
+ ['FSSC 22000 sertifikati','FS-7710','Finland Butter','Yangiyo‘l','DNV','11.2025',0,'Xavfsizlik','Oziq-ovqat xavfsizligi sertifikatlash sxemasi','DNV','Sariyog‘ va yog‘-moy mahsulotlari','05.11.2022 — 04.11.2025'],
+ ['ISO 22000:2018 oziq-ovqat xavfsizligi menejmenti','UZ-22000-0533','Crafers','Chirchiq','SGS','04.2028',1,'Xavfsizlik','Oziq-ovqat xavfsizligi menejmenti tizimi','SGS Uzbekistan','Vafli va pechenye ishlab chiqarish','02.04.2025 — 01.04.2028'],
+ ['Halol sertifikati','HL-1044','Chococream','Olmazor','O‘zMI Halol','08.2027',1,'Halol','Halol standartiga muvofiqlik','O‘zbekiston Musulmonlari idorasi Halol markazi','Shokoladli pastalar va batonchiklar','12.08.2025 — 11.08.2027'],
+ ['ISO 9001:2015 sifat menejmenti','QMS-6012','Glory Food','Olmazor','TÜV SÜD','02.2028',1,'Sifat','Sifat menejmenti tizimi','TÜV SÜD','Konfet va qandolat ishlab chiqarish','18.02.2025 — 17.02.2028'],
+ ['Eksport muvofiqlik sertifikati (EAC)','EAЭС-RU-1390','Crafers','Chirchiq','EAC','05.2027',1,'Eksport','Yevroosiyo iqtisodiy ittifoqi muvofiqlik sertifikati','EAC organi','Vafli, pechenye va keks','22.05.2024 — 21.05.2027']
+];
+const $=s=>document.querySelector(s),st={q:'',co:'',site:'',cat:'',n:6};
+const opts=(el,arr)=>el.insertAdjacentHTML('beforeend',[...new Set(arr)].map(v=>`<option>${v}</option>`).join(''));
+opts($('#dCo'),D.map(d=>d[2]));opts($('#dSite'),D.map(d=>d[3]));
+$('#dCat').innerHTML=['','Sifat','Xavfsizlik','Halol','Eksport'].map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===''}">${c||'Barchasi'}</button>`).join('');
+const list=()=>D.map((d,i)=>[d,i]).filter(([d])=>(!st.co||d[2]===st.co)&&(!st.site||d[3]===st.site)&&(!st.cat||d[7]===st.cat)&&(!st.q||(d[0]+' '+d[1]).toLowerCase().includes(st.q.toLowerCase())));
+const render=()=>{const l=list();
+  $('#rows').innerHTML=l.slice(0,st.n).map(([d,i])=>`<div class="rr" role="row"><span role="cell" class="dn"><i>PDF</i><b>${d[0]}</b></span><span role="cell" data-l="Raqami">${d[1]}</span><span role="cell" data-l="Kompaniya">${d[2]} · ${d[3]}</span><span role="cell" data-l="Beruvchi">${d[4]}</span><span role="cell" data-l="Amal qiladi">${d[5]}</span><span role="cell"><em class="${d[6]?'ok':'exp'}">${d[6]?'Amalda':'Muddati o‘tgan'}</em></span><span role="cell"><button type="button" class="dl" data-i="${i}">Ko‘rish</button></span></div>`).join('')||'<p class="empty">Hujjat topilmadi.</p>';
+  $('#dShown').textContent=`${Math.min(st.n,l.length)} / ${l.length} hujjat ko‘rsatilmoqda`;$('#dMore').hidden=st.n>=l.length};
+const show=i=>{const d=D[i];$('#cTitle').textContent=(d[0].match(/^(ISO \d+:\d+|FSSC 22000|HACCP|Halol|Eksport.*\(EAC\))/)||[d[0]])[0].replace(/^Eksport.*/,'EAC')+' · '+d[2];$('#cName').textContent=d[8];
+  $('#cDl').innerHTML=[['Raqami',d[1]],['Beruvchi tashkilot',d[9]],['Kompaniya / maydon',d[2]+' · '+d[3]+' maydoni'],['Amal qilish sohasi',d[10]],['Berilgan / tugash sanasi',d[11]]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const c=$('.ccard');c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip')};
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('.dl');if(!b)return;show(+b.dataset.i);document.getElementById('hujjat').scrollIntoView({behavior:'smooth'})});
+$('#dCo').onchange=e=>{st.co=e.target.value;st.n=6;render()};$('#dSite').onchange=e=>{st.site=e.target.value;st.n=6;render()};
+$('#dCat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.v;st.n=6;$('#dCat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#dsearch').addEventListener('submit',e=>{e.preventDefault();st.q=e.target.q.value.trim();st.n=6;render()});
+$('#dsearch').q.addEventListener('input',e=>{st.q=e.target.value.trim();st.n=6;render()});
+$('#dMore').onclick=()=>{st.n+=6;render()};
+document.querySelectorAll('.std[data-cat]').forEach(a=>a.addEventListener('click',()=>{const b=$(`#dCat [data-v="${a.dataset.cat}"]`);b&&b.click()}));
+document.querySelector('.std[data-doc]').addEventListener('click',()=>show(0));
+$('#cPdf').addEventListener('click',e=>{e.preventDefault();nmSales({name:'Sertifikat nusxasi',sub:$('#cName').textContent,short:'Sertifikat PDF',img:'img/pg/ishlab-hero.webp',dept:'SIFAT BO‘LIMI',head:'Hujjat nusxasini so‘rash'})});
+$('#tform').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('.tok').hidden=false;e.target.querySelector('input').value=''});
+render();show(0);
+}
+</script>

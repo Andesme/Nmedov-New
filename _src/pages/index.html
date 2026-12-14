@@ -1,0 +1,86 @@
+<!--meta {"title":"N’MEDOV — oziq-ovqat va tibbiyot holdingi","desc":"N’MEDOV — oziq-ovqat sanoati va tibbiyot sohalarida faoliyat yurituvchi oltita kompaniyani birlashtirgan O‘zbekiston xoldingi.","nav":""} -->
+<main id="home">
+  <section class="hero" id="top">
+    <img class="ph" src="img/hero.webp" alt="Ota va o‘g‘il shokoladli pasta surtilgan non bilan">
+    <div class="txt">
+      <small>Shiorimiz</small>
+      <h1>Ajoyib g‘oya – g‘aroyib dunyo</h1>
+      <p>Har bir oningizni yanada shirinroq qilish uchun mehr bilan mazali shirinliklar tayyorlaymiz!</p>
+      <a class="btn b-red" href="katalog.html">Katalogni ko‘rish</a>
+    </div>
+  </section>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <section class="hist" id="holding">
+    <p class="eyebrow" style="margin-top:50px">Tariximiz</p>
+    <svg class="bg" viewBox="0 0 1512 702" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40C180 0 330 60 520 40S880-10 1080 30 1380 60 1512 20V640C1340 600 1180 690 980 670S620 600 420 640 120 700 0 660Z"/></svg>
+    <div class="wrap center">
+      <a class="pill" href="holding.html">Holding haqida</a>
+      <p>N’MEDOV — oziq-ovqat sanoati va tibbiyot sohalarida faoliyat yurituvchi oltita kompaniyani birlashtirgan O‘zbekiston xoldingi.</p>
+      <div class="zoom rv s"><img class="bld" src="img/building.jpg" alt="N’MEDOV ishlab chiqarish binosi"></div>
+    </div>
+    <p class="after wrap">Faoliyatimizni 2006-yilda shokoladli pasta ishlab chiqarishdan boshladik. Bugun mahsulotlarimiz O‘zbekistonning barcha hududlarida sotiladi va 20 dan ortiq mamlakatga eksport qilinadi.</p>
+  </section>
+
+  <section class="comps wrap" id="companies">
+    <span class="pill">Tarkibimizdagi kompaniyalar</span>
+    <ul class="clist" id="clist"></ul>
+  </section>
+  <div class="floats" aria-label="Mahsulotlarimizdan"><div class="fw fw-left" style="left:2.18%;top:7.64%;width:28.97%"><div class="fi"><img src="img/fl-left.webp" alt="Sariyog‘li pechenye" loading="lazy"></div></div><div class="fw fw-mid" style="left:35.65%;top:38.75%;width:27.31%"><div class="fi"><img src="img/fl-mid.webp" alt="Pankeyk" loading="lazy"></div></div><div class="fw fw-right" style="left:69.71%;top:12.36%;width:28.04%"><div class="fi"><img src="img/fl-right.webp" alt="Shokoladli krekerlar" loading="lazy"></div></div></div>
+
+  <section class="cats wrap" id="products">
+    <p class="eyebrow">Mahsulotlar</p>
+    <div class="cgrid">
+      <a class="card sq" href="mahsulotlar.html?t=qandolat"><img src="img/cat-qandolat.jpg" alt="Qandolat mahsulotlari" loading="lazy"><span class="lab">Qandolat mahsulotlari</span><span class="circ"><svg><use href="#ar"/></svg></span></a>
+      <a class="card sq" href="mahsulotlar.html?t=un"><img src="img/cat-un.jpg" alt="Un mahsulotlari" loading="lazy"><span class="lab">Un mahsulotlari</span><span class="circ"><svg><use href="#ar"/></svg></span></a>
+      <a class="card wide" href="mahsulotlar.html?t=yog"><img src="img/cat-yog.jpg" alt="Yog‘ mahsulotlari" loading="lazy"><span class="lab">Yog‘ mahsulotlari</span><span class="circ"><svg><use href="#ar"/></svg></span></a>
+    </div>
+  </section>
+
+  <section class="partners wrap">
+    <p class="eyebrow">Hamkorlarimiz</p>
+    <div class="zoom rv"><img src="img/partners.jpg" alt="Hamkorlar: Bühler, Sollich, Caotech, AAK, Eurosnab" loading="lazy"></div>
+  </section>
+
+  <section class="values wrap" id="values">
+    <p class="eyebrow">Kompaniya qadriyatlari</p>
+    <div class="vrow">
+      <div class="zoom rv l"><img src="img/values.jpg" alt="N’MEDOV xodimi ishlab chiqarishda" loading="lazy"></div>
+      <div class="vtx rv r" id="vtx" aria-live="polite">
+        <h3 id="vt"></h3><p id="vd"></p>
+        <div class="vctl">
+          <button type="button" id="vprev" aria-label="Oldingi"><svg class="back"><use href="#ar"/></svg></button>
+          <span><b id="vn">01</b> / <span id="vc"></span></span>
+          <button type="button" id="vnext" aria-label="Keyingi"><svg><use href="#ar"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="news wrap" id="news">
+    <p class="eyebrow">Yangiliklar</p>
+    <div class="ngrid" id="ngrid"></div>
+    <a class="btn b-yel" href="#news">Barcha yangiliklar</a>
+  </section>
+</main>
+
+<script>
+{
+const comps=[["Glory Food","shokoladli konfetlar va qandolat mahsulotlari.","glory-food.html"],["Chococream","shokoladli va yong‘oqli pastalar.","chococream.html"],["Ardent Foods","tez tayyorlanadigan lapsha va shokoladli batonchiklar.","ardent-foods.html"],["Finland Butter","sariyog‘ va yog‘-moy mahsulotlari.","finland-butter.html"],["Crafers","shokolad, vafli, pechenye va boshqa shirinliklar.","crafers.html"],["N’Medical","tibbiy diagnostika va shifokor maslahatlari.","nmedical.html"]];
+document.getElementById('clist').innerHTML=comps.map(([n,d,h])=>`<li><a href="${h}"><span class="txt"><div><b>${n}</b><span>${d}</span></div></span><span class="circ"><svg><use href="#ar"/></svg></span></a></li>`).join('');
+const news=["Shokolad qoplamali pechenye","Mokka pechenyesi","Sariyog‘ ta’mli pechenye","Shokoladli krekerlar"];
+document.getElementById('ngrid').innerHTML=news.map(t=>`<a href="katalog.html#yangi"><div class="d"><span>29-may, 2024</span><svg width="18" height="18"><use href="#ar"/></svg></div><h4>${t}</h4></a>`).join('');
+const vals=[["Sifat","Har bir mahsulotimiz va xizmatimiz eng yuqori sifat talablariga javob berishi uchun ishlaymiz."],["Ishonch","Hamkorlarimiz va iste’molchilarimiz bilan uzoq muddatli, ochiq munosabatlar quramiz."],["Innovatsiya","Zamonaviy uskunalar va yangi retseptlar orqali doimo rivojlanamiz."]];
+let vi=0;const vt=document.getElementById('vt'),vd=document.getElementById('vd'),vn=document.getElementById('vn');
+document.getElementById('vc').textContent=String(vals.length).padStart(2,'0');
+const vx=document.getElementById('vtx');let first=true;const showV=()=>{const f=()=>{vt.textContent=vals[vi][0];vd.textContent=vals[vi][1];vn.textContent=String(vi+1).padStart(2,'0');vx.classList.remove('sw')};if(first){first=false;f();return}vx.classList.add('sw');setTimeout(f,220)};
+document.getElementById('vprev').onclick=()=>{vi=(vi+vals.length-1)%vals.length;showV()};
+document.getElementById('vnext').onclick=()=>{vi=(vi+1)%vals.length;showV()};
+showV();
+if(location.hash==='#product')location.replace('mahsulot.html');
+/* active nav link while scrolling the home page */
+const links=[...document.querySelectorAll('#menu a')],map={holding:'holding.html',companies:'holding.html',products:'katalog.html'};
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===map[e.target.id]))}}),{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(map).forEach(id=>so.observe(document.getElementById(id)));
+}
+</script>

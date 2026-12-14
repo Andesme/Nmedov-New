@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sertifikatlar — N’MEDOV</title>
+<meta name="description" content="N’MEDOV kompaniyalari va ishlab chiqarish maydonlarining amaldagi sertifikatlari reyestri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sertifikatlar" data-nav="sertifikat">
+<svg width="0" height="0" style="position:absolute"><symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<header>
+  <nav class="nav" aria-label="Asosiy menyu">
+    <a class="logo" href="index.html" aria-label="N’MEDOV bosh sahifa"><img src="img/logo.png" alt="N’MEDOV — Better Idea. Better World."></a>
+    <ul id="menu">
+      <li data-m="holding"><a href="holding.html"><span class="roll" data-t="Holding haqida"><span>Holding haqida</span></span></a></li>
+      <li data-m="ishlab"><a href="ishlab-chiqarish.html"><span class="roll" data-t="Ishlab chiqarish"><span>Ishlab chiqarish</span></span></a></li>
+      <li data-m="mahsulot"><a href="katalog.html"><span class="roll" data-t="Mahsulotlar"><span>Mahsulotlar</span></span></a></li>
+      <li data-m="sertifikat"><a href="sertifikatlar.html" class="on"><span class="roll" data-t="Sertifikatlar"><span>Sertifikatlar</span></span></a></li>
+      <li data-m="karyera"><a href="karyera.html"><span class="roll" data-t="Karyera"><span>Karyera</span></span></a></li>
+      <li data-m="kontakt"><a href="#contact"><span class="roll" data-t="Kontaktlar"><span>Kontaktlar</span></span></a></li>
+    </ul>
+    <a class="btn b-red" href="#contact">Bog‘lanish</a>
+    <button class="lang" type="button" id="lang" title="Til (hozircha faqat o‘zbekcha)">RU</button>
+    <button class="burger" type="button" id="burger" aria-label="Menyu" aria-expanded="false"><svg viewBox="0 0 24 24" width="26"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  </nav>
+  <div class="mega" id="mega" aria-hidden="true"><div class="mega-in" id="megaIn"></div></div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<main>
+  <nav class="crumb wrap" aria-label="Yo‘l"><a href="index.html">Bosh sahifa</a><i>/</i><b>Sertifikatlar</b></nav>
+  <section class="shero wrap">
+    <div class="ptxt">
+      <p class="ey">SERTIFIKATLAR</p>
+      <h1>Sertifikatlar va hujjatlar reyestri</h1>
+      <p class="lead">Holding kompaniyalari va ishlab chiqarish maydonlarining amaldagi sertifikatlari. Har bir hujjatni PDF ko‘rinishida yuklab olish yoki ingliz tilidagi tarjimasini so‘rash mumkin.</p>
+    </div>
+    <div class="stds grid2">
+      <a class="std" href="#hujjat" data-doc="0"><i>✓</i><b>ISO 22000</b><span>Oziq-ovqat xavfsizligi</span></a>
+      <a class="std" href="#reyestr" data-cat="Xavfsizlik"><i>✓</i><b>HACCP</b><span>Xavf nazorati</span></a>
+      <a class="std" href="#reyestr" data-cat="Halol"><i>✓</i><b>Halol</b><span>O‘zbekiston Musulmonlari idorasi</span></a>
+      <a class="std" href="#reyestr" data-cat="Sifat"><i>✓</i><b>ISO 9001</b><span>Sifat menejmenti</span></a>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="reyestr">
+    <div class="shead"><div><p class="ey">REYESTR</p><h2>Amaldagi hujjatlar</h2></div>
+      <form class="search" id="dsearch" role="search"><input type="search" name="q" placeholder="Hujjat nomi yoki raqami" aria-label="Hujjat qidirish"><button class="sbtn" type="submit" aria-label="Qidirish"><svg><use href="#ar"/></svg></button></form></div>
+    <div class="fbar">
+      <label class="dd"><span>Kompaniya:</span><select id="dCo"><option value="">Barchasi</option></select></label>
+      <label class="dd"><span>Maydon:</span><select id="dSite"><option value="">Barchasi</option></select></label>
+      <div class="pills" id="dCat"></div>
+    </div>
+    <div class="reg" role="table" aria-label="Sertifikatlar reyestri">
+      <div class="rh" role="row"><span role="columnheader">HUJJAT</span><span role="columnheader">RAQAMI</span><span role="columnheader">KOMPANIYA / MAYDON</span><span role="columnheader">BERUVCHI</span><span role="columnheader">AMAL QILADI</span><span role="columnheader">HOLAT</span><span></span></div>
+      <div id="rows"></div>
+    </div>
+    <div class="more"><span id="dShown"></span><button class="btn b-yel no-ar" type="button" id="dMore">Yana ko‘rsatish</button></div>
+  </section>
+
+  <section class="band cert" id="hujjat">
+    <svg class="wv wv-t" viewBox="0 0 1512 51" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 51V27.8C250-4.6 520 55.6 800 25.5 1080-4.6 1300-2.3 1512 23.2V51Z"/></svg>
+    <div class="wrap">
+      <div class="bhead"><p>SERTIFIKAT MA’LUMOTLARI</p><h2 id="cTitle">ISO 22000:2018</h2></div>
+      <div class="ccard">
+        <div class="cdoc" aria-hidden="true"><small>CERTIFICATE</small><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><span class="seal">✓</span></div>
+        <div class="cinfo">
+          <h3 id="cName">Oziq-ovqat xavfsizligi menejmenti tizimi</h3>
+          <dl id="cDl"></dl>
+          <div class="acts"><a class="btn b-red no-ar" href="#" id="cPdf">PDF yuklab olish&nbsp;&nbsp;↓</a><a class="btn b-out no-ar" href="#tarjima">Tarjima so‘rash (EN)</a></div>
+        </div>
+      </div>
+    </div>
+    <svg class="wv wv-b" viewBox="0 0 1512 51" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 0H1512V21.3C1260 51 1000 0 740 25.5 480 51 250 51 0 19.1Z"/></svg>
+  </section>
+
+  <section class="wrap sec after-band" id="tarjima">
+    <div class="cta-box soft">
+      <div><h2>Hujjatning ingliz tilidagi nusxasi kerakmi?</h2><p>Importyor va hamkorlar uchun tasdiqlangan tarjimani 3 ish kunida yuboramiz.</p></div>
+      <form class="tform" id="tform"><input type="email" required placeholder="Email manzilingiz" aria-label="Email manzilingiz"><button class="btn b-red no-ar" type="submit">So‘rov yuborish</button><p class="tok" hidden>Rahmat! Tarjimani 3 ish kunida emailingizga yuboramiz.</p></form>
+    </div>
+  </section>
+</main>
+<script>
+{
+const D=[
+ ['ISO 22000:2018 oziq-ovqat xavfsizligi menejmenti','UZ-22000-0417','Chococream','Olmazor','SGS','12.2027',1,'Xavfsizlik','Oziq-ovqat xavfsizligi menejmenti tizimi','SGS Uzbekistan','Shokoladli va yong‘oqli pastalar ishlab chiqarish va qadoqlash','14.12.2024 — 13.12.2027'],
+ ['HACCP tizimi sertifikati','HC-2024-118','Glory Food','Olmazor','Bureau Veritas','06.2027',1,'Xavfsizlik','Xavf tahlili va nazorat nuqtalari tizimi','Bureau Veritas','Konfet, pankeyk va qandolat mahsulotlari ishlab chiqarish','20.06.2024 — 19.06.2027'],
+ ['Halol sertifikati','HL-0932','Crafers','Chirchiq','O‘zMI Halol','03.2027',1,'Halol','Halol standartiga muvofiqlik','O‘zbekiston Musulmonlari idorasi Halol markazi','Vafli, pechenye va shokoladli mahsulotlar','01.03.2025 — 28.02.2027'],
+ ['ISO 9001:2015 sifat menejmenti','QMS-5521','N’MEDOV holdingi','Toshkent','TÜV SÜD','09.2026',1,'Sifat','Sifat menejmenti tizimi','TÜV SÜD','Holding boshqaruvi va markaziy xizmatlar','15.09.2023 — 14.09.2026'],
+ ['Eksport muvofiqlik sertifikati (EAC)','EAЭС-RU-1122','Ardent Foods','Sirdaryo','EAC','01.2027',1,'Eksport','Yevroosiyo iqtisodiy ittifoqi muvofiqlik sertifikati','EAC organi','Tez tayyorlanadigan lapsha mahsulotlari','10.01.2024 — 09.01.2027'],
+ ['FSSC 22000 sertifikati','FS-7710','Finland Butter','Yangiyo‘l','DNV','11.2025',0,'Xavfsizlik','Oziq-ovqat xavfsizligi sertifikatlash sxemasi','DNV','Sariyog‘ va yog‘-moy mahsulotlari','05.11.2022 — 04.11.2025'],
+ ['ISO 22000:2018 oziq-ovqat xavfsizligi menejmenti','UZ-22000-0533','Crafers','Chirchiq','SGS','04.2028',1,'Xavfsizlik','Oziq-ovqat xavfsizligi menejmenti tizimi','SGS Uzbekistan','Vafli va pechenye ishlab chiqarish','02.04.2025 — 01.04.2028'],
+ ['Halol sertifikati','HL-1044','Chococream','Olmazor','O‘zMI Halol','08.2027',1,'Halol','Halol standartiga muvofiqlik','O‘zbekiston Musulmonlari idorasi Halol markazi','Shokoladli pastalar va batonchiklar','12.08.2025 — 11.08.2027'],
+ ['ISO 9001:2015 sifat menejmenti','QMS-6012','Glory Food','Olmazor','TÜV SÜD','02.2028',1,'Sifat','Sifat menejmenti tizimi','TÜV SÜD','Konfet va qandolat ishlab chiqarish','18.02.2025 — 17.02.2028'],
+ ['Eksport muvofiqlik sertifikati (EAC)','EAЭС-RU-1390','Crafers','Chirchiq','EAC','05.2027',1,'Eksport','Yevroosiyo iqtisodiy ittifoqi muvofiqlik sertifikati','EAC organi','Vafli, pechenye va keks','22.05.2024 — 21.05.2027']
+];
+const $=s=>document.querySelector(s),st={q:'',co:'',site:'',cat:'',n:6};
+const opts=(el,arr)=>el.insertAdjacentHTML('beforeend',[...new Set(arr)].map(v=>`<option>${v}</option>`).join(''));
+opts($('#dCo'),D.map(d=>d[2]));opts($('#dSite'),D.map(d=>d[3]));
+$('#dCat').innerHTML=['','Sifat','Xavfsizlik','Halol','Eksport'].map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===''}">${c||'Barchasi'}</button>`).join('');
+const list=()=>D.map((d,i)=>[d,i]).filter(([d])=>(!st.co||d[2]===st.co)&&(!st.site||d[3]===st.site)&&(!st.cat||d[7]===st.cat)&&(!st.q||(d[0]+' '+d[1]).toLowerCase().includes(st.q.toLowerCase())));
+const render=()=>{const l=list();
+  $('#rows').innerHTML=l.slice(0,st.n).map(([d,i])=>`<div class="rr" role="row"><span role="cell" class="dn"><i>PDF</i><b>${d[0]}</b></span><span role="cell" data-l="Raqami">${d[1]}</span><span role="cell" data-l="Kompaniya">${d[2]} · ${d[3]}</span><span role="cell" data-l="Beruvchi">${d[4]}</span><span role="cell" data-l="Amal qiladi">${d[5]}</span><span role="cell"><em class="${d[6]?'ok':'exp'}">${d[6]?'Amalda':'Muddati o‘tgan'}</em></span><span role="cell"><button type="button" class="dl" data-i="${i}">Ko‘rish</button></span></div>`).join('')||'<p class="empty">Hujjat topilmadi.</p>';
+  $('#dShown').textContent=`${Math.min(st.n,l.length)} / ${l.length} hujjat ko‘rsatilmoqda`;$('#dMore').hidden=st.n>=l.length};
+const show=i=>{const d=D[i];$('#cTitle').textContent=(d[0].match(/^(ISO \d+:\d+|FSSC 22000|HACCP|Halol|Eksport.*\(EAC\))/)||[d[0]])[0].replace(/^Eksport.*/,'EAC')+' · '+d[2];$('#cName').textContent=d[8];
+  $('#cDl').innerHTML=[['Raqami',d[1]],['Beruvchi tashkilot',d[9]],['Kompaniya / maydon',d[2]+' · '+d[3]+' maydoni'],['Amal qilish sohasi',d[10]],['Berilgan / tugash sanasi',d[11]]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const c=$('.ccard');c.classList.remove('flip');void c.offsetWidth;c.classList.add('flip')};
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('.dl');if(!b)return;show(+b.dataset.i);document.getElementById('hujjat').scrollIntoView({behavior:'smooth'})});
+$('#dCo').onchange=e=>{st.co=e.target.value;st.n=6;render()};$('#dSite').onchange=e=>{st.site=e.target.value;st.n=6;render()};
+$('#dCat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.v;st.n=6;$('#dCat').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#dsearch').addEventListener('submit',e=>{e.preventDefault();st.q=e.target.q.value.trim();st.n=6;render()});
+$('#dsearch').q.addEventListener('input',e=>{st.q=e.target.value.trim();st.n=6;render()});
+$('#dMore').onclick=()=>{st.n+=6;render()};
+document.querySelectorAll('.std[data-cat]').forEach(a=>a.addEventListener('click',()=>{const b=$(`#dCat [data-v="${a.dataset.cat}"]`);b&&b.click()}));
+document.querySelector('.std[data-doc]').addEventListener('click',()=>show(0));
+$('#cPdf').addEventListener('click',e=>{e.preventDefault();nmSales({name:'Sertifikat nusxasi',sub:$('#cName').textContent,short:'Sertifikat PDF',img:'img/pg/ishlab-hero.webp',dept:'SIFAT BO‘LIMI',head:'Hujjat nusxasini so‘rash'})});
+$('#tform').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('.tok').hidden=false;e.target.querySelector('input').value=''});
+render();show(0);
+}
+</script>
+
+<dialog class="sales" id="sales" aria-labelledby="salesTitle">
+  <div class="s-form">
+    <aside class="s-side">
+      <p class="s-ey">SOTUV BO‘LIMI</p>
+      <h3>Ulgurji xarid va hamkorlik bo‘yicha bog‘laning</h3>
+      <div class="s-prod" id="sProd"><img id="sProdImg" src="img/p/strobar.webp" alt=""><div><b id="sProdName">Strobar shokoladli batonchik</b><span id="sProdSub">Yer yong‘oqli · 600 g</span></div></div>
+      <dl>
+        <div><dt>Telefon</dt><dd><a href="tel:+998712280088">+998 71 228 00 88</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:sales@nmedov.uz">sales@nmedov.uz</a></dd></div>
+        <div><dt>Ish vaqti</dt><dd>Du–Ju, 09:00–18:00</dd></div>
+      </dl>
+      <a class="btn b-wht" href="https://t.me/" target="_blank" rel="noopener">Telegram orqali yozish</a>
+    </aside>
+    <form class="s-main" id="salesForm" novalidate>
+      <div class="s-head"><div><h3 id="salesTitle">So‘rov qoldiring</h3><p>Mutaxassis 1 ish kuni ichida qo‘ng‘iroq qiladi</p></div><button type="button" class="s-x" data-close aria-label="Yopish">✕</button></div>
+      <div class="s-row">
+        <label class="fld"><span>Ismingiz <i>*</i></span><input name="name" required autocomplete="name" placeholder="Ism va familiya"></label>
+        <label class="fld"><span>Telefon <i>*</i></span><input name="phone" required type="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+      </div>
+      <div class="s-row">
+        <label class="fld"><span>Kompaniya</span><input name="company" autocomplete="organization" placeholder="Kompaniya nomi (ixtiyoriy)"></label>
+        <label class="fld"><span>Shahar / viloyat</span><select name="city"><option>Toshkent</option><option>Toshkent viloyati</option><option>Samarqand</option><option>Buxoro</option><option>Farg‘ona</option><option>Andijon</option><option>Namangan</option><option>Qashqadaryo</option><option>Surxondaryo</option><option>Xorazm</option><option>Navoiy</option><option>Jizzax</option><option>Sirdaryo</option><option>Qoraqalpog‘iston</option><option>Boshqa davlat</option></select></label>
+      </div>
+      <div class="fld"><span>Murojaat turi</span><div class="seg" role="radiogroup"><label><input type="radio" name="type" value="Ulgurji xarid" checked><b>Ulgurji xarid</b></label><label><input type="radio" name="type" value="Distribyutorlik"><b>Distribyutorlik</b></label><label><input type="radio" name="type" value="Eksport"><b>Eksport</b></label><label><input type="radio" name="type" value="Boshqa"><b>Boshqa</b></label></div></div>
+      <label class="fld"><span>Xabar</span><textarea name="msg" rows="3" placeholder="Kerakli hajm, qadoq va yetkazib berish manzili..."></textarea></label>
+      <label class="agree"><input type="checkbox" name="ok" checked required><span>Shaxsiy ma’lumotlarimni qayta ishlashga roziman</span></label>
+      <button class="btn b-red s-send" type="submit">So‘rov yuborish</button>
+    </form>
+  </div>
+  <div class="s-done" hidden>
+    <button type="button" class="s-x" data-close aria-label="Yopish">✕</button>
+    <div class="s-ok"><span>✓</span></div>
+    <h3>So‘rovingiz qabul qilindi!</h3>
+    <p>Rahmat! Sotuv bo‘limi mutaxassisi 1 ish kuni ichida <b id="sPhone">+998 90 123 45 67</b> raqamiga qo‘ng‘iroq qiladi.</p>
+    <div class="s-ref"><div><span>Murojaat raqami</span><b id="sRef">#NM-24817</b></div><div><span>Mahsulot</span><b id="sWhat">Strobar · 600 g</b></div></div>
+    <div class="s-acts"><a class="btn b-red no-ar" href="katalog.html">Mahsulotlarga qaytish</a><button type="button" class="btn b-out no-ar" data-close>Yopish</button></div>
+  </div>
+</dialog>
+
+<footer id="contact">
+  <div class="fin">
+    <div class="ftop">
+      <h2>Hamkorlik qilamizmi?</h2>
+      <div class="acts">
+        <a class="btn b-w" href="#contact" data-sales>Biz bilan bog‘lanish <span class="circ"><svg><use href="#ar"/></svg></span></a>
+        <a class="btn b-yel" href="ishlab-chiqarish.html#ekskursiya">Ekskursiyaga yozilish</a>
+      </div>
+    </div>
+    <div class="fmid">
+      <div>
+        <img src="img/logo-white.jpg" alt="N’MEDOV" width="196" height="56">
+        <a class="tel" href="tel:+998712280088">+998 71 228 00 88</a>
+        <address>Toshkent, Olmazor tumani,<br>Bayroqtol ko‘chasi, 50</address>
+      </div>
+      <div><h5>Mahsulotlar</h5><ul><li><a href="katalog.html">Mahsulotlar katalogi</a></li><li><a href="mahsulotlar.html?t=qandolat">Qandolat mahsulotlari</a></li><li><a href="mahsulotlar.html?t=un">Un mahsulotlari</a></li><li><a href="mahsulotlar.html?t=yog">Yog‘-moy mahsulotlari</a></li></ul></div>
+      <div><h5>Kompaniya</h5><ul><li><a href="holding.html">Holding haqida</a></li><li><a href="#contact" data-sales>Hamkorlik</a></li><li><a href="index.html#news">Yangiliklar</a></li><li><a href="karyera.html#vakansiyalar">Bo‘sh ish o‘rinlari</a></li></ul></div>
+      <div><h5>Ijtimoiy tarmoqlar</h5><ul><li><a href="https://www.instagram.com/nmedovuz/">Instagram</a></li><li><a href="https://www.facebook.com/nmedovuz/">Facebook</a></li><li><a href="https://www.youtube.com/channel/UChKSnDLYIRSKgNK4mKlQKQg">YouTube</a></li><li><a href="https://uz.linkedin.com/company/n-medov">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2012–2026 N’MEDOV</span><a href="#top" data-top>Sahifa boshiga</a></div>
+    <div class="brands"><a href="ardent-foods.html">Ardent Foods</a><a href="finland-butter.html">Finland Butter</a><a href="crafers.html">Crafers</a><a href="nmedical.html">N’Medical</a><a href="chococream.html">Chococream</a><a href="glory-food.html">Glory Food</a></div>
+  </div>
+</footer>
+<button id="top-btn" type="button" aria-label="Sahifa boshiga"><svg><use href="#ar"/></svg></button>
+<script src="assets/site.js"></script>
+</body>
+</html>
