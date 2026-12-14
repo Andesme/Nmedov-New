@@ -898,3 +898,10 @@ html{overflow-x:clip}@media(prefers-reduced-motion:reduce){.rv.l,.rv.r,.rv.s{tra
 .co-about .ey{color:var(--red)}
 .pc-img:not(.fill) img,.svc .si:not(.fill) img{mix-blend-mode:multiply}
 .s-acts .btn{white-space:nowrap;padding:0 18px}
+/* wide screens: use more width so the layout doesn't lean right */
+@media(min-width:1600px){
+  body,body:not([data-page="index"]):not([data-page="mahsulot"]){--w:min(1560px,100vw - 320px)}
+  .nav,.mega{width:min(1640px,100% - 240px)}
+  .hero .ph{width:min(1120px,57vw)}
+  .hero .txt h1{max-width:640px}
+}
